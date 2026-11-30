@@ -122,3 +122,24 @@ model Notificacion {
   @@index([entregadaEn])
   @@map("notificaciones")
 }
+
+// Cada reloj tiene su propio token; solo se guarda su hash y se puede revocar.
+model Dispositivo {
+  id              Int       @id @default(autoincrement())
+  nombre          String
+  tokenHash       String    @unique
+  activo          Boolean   @default(true)
+  creadoEn        DateTime  @default(now())
+  ultimaConexion  DateTime?
+
+  @@map("dispositivos")
+}
+
+// Sesiones cerradas antes de vencer: el jti del JWT queda bloqueado hasta su expiración.
+model TokenRevocado {
+  jti      String   @id
+  expiraEn DateTime
+
+  @@index([expiraEn])
+  @@map("tokens_revocados")
+}

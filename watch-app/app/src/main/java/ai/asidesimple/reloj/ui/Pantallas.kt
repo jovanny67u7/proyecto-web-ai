@@ -120,7 +120,8 @@ fun PantallaReposo(canal: EstadoCanal, historial: List<Lead>, alVerHistorial: ()
 // -------------------- TARJETA DE NOTIFICACIÓN --------------------
 
 @Composable
-fun PantallaTarjeta(lead: Lead, alTocar: () -> Unit) {
+fun PantallaTarjeta(lead: Lead, privado: Boolean, alTocar: () -> Unit) {
+    if (privado) return TarjetaPrivada(lead, alTocar)
     Redondo(Modifier.clickable(role = Role.Button, onClick = alTocar)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -155,6 +156,37 @@ fun PantallaTarjeta(lead: Lead, alTocar: () -> Unit) {
             Text(horaCorta(lead.hora), color = Gris, fontSize = 12.sp)
             Spacer(Modifier.height(8.dp))
             Text("Toca para responder", color = Verde, fontSize = 12.sp)
+        }
+    }
+}
+
+/** Con el reloj bloqueado: solo el tipo de aviso y la hora, sin datos del cliente. */
+@Composable
+private fun TarjetaPrivada(lead: Lead, alTocar: () -> Unit) {
+    Redondo(Modifier.clickable(role = Role.Button, onClick = alTocar)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                lead.etiqueta.uppercase(),
+                color = Negro,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(Verde)
+                    .padding(horizontal = 10.dp, vertical = 3.dp),
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "Desbloquea el reloj para ver los datos",
+                color = Blanco,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(horaCorta(lead.hora), color = Gris, fontSize = 12.sp)
+            Spacer(Modifier.height(8.dp))
+            Text("Toca para desbloquear", color = Verde, fontSize = 12.sp)
         }
     }
 }
@@ -271,7 +303,8 @@ fun BotonCircular(
 // -------------------- HISTORIAL --------------------
 
 @Composable
-fun PantallaHistorial(historial: List<Lead>, alElegir: (Lead) -> Unit) {
+fun PantallaHistorial(historial: List<Lead>, alElegir: (Lead) -> Unit, alBorrar: () -> Unit) {
+    var confirmar by remember { mutableStateOf(false) }
     ScalingLazyColumn(
         modifier = Modifier.fillMaxSize().background(Negro),
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 28.dp),
@@ -299,6 +332,25 @@ fun PantallaHistorial(historial: List<Lead>, alElegir: (Lead) -> Unit) {
                     fontSize = 11.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (historial.isNotEmpty()) {
+            item {
+                Text(
+                    if (confirmar) "Toca otra vez para borrar" else "Borrar historial",
+                    color = if (confirmar) Negro else Rojo,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .padding(top = 6.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(if (confirmar) Rojo else GrisOscuro)
+                        .clickable(role = Role.Button) {
+                            if (confirmar) alBorrar() else confirmar = true
+                        }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
                 )
             }
         }

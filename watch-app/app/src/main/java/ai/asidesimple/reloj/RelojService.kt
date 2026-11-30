@@ -12,7 +12,6 @@ import android.os.IBinder
 import android.os.Looper
 import android.util.Log
 import androidx.core.app.ServiceCompat
-import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -89,7 +88,7 @@ class RelojService : Service() {
 
     private fun alRecibirLead(lead: Lead) {
         if (almacen.registrar(lead)) {
-            Log.i(ClienteReloj.TAG, "Lead recibido #${lead.notificacionId}: ${lead.etiqueta} de ${lead.nombre} (${lead.servicio})")
+            Log.i(ClienteReloj.TAG, "Lead recibido #${lead.notificacionId}: ${lead.etiqueta}")
             EstadoReloj.nuevoLead(lead, almacen.historial())
             Avisos.mostrarLead(this, lead)
             Avisos.vibrar(this)
@@ -112,15 +111,15 @@ class RelojService : Service() {
     companion object {
         private const val ACCION_REINTENTAR = "ai.asidesimple.reloj.REINTENTAR"
 
+        // Se llaman con la app en pantalla, así que basta startService; el
+        // servicio pasa a primer plano en onCreate. Con startForegroundService
+        // Android exige hacerlo en 10 s y un arranque lento cerraba la app.
         fun iniciar(context: Context) {
-            ContextCompat.startForegroundService(context, Intent(context, RelojService::class.java))
+            context.startService(Intent(context, RelojService::class.java))
         }
 
         fun reintentar(context: Context) {
-            ContextCompat.startForegroundService(
-                context,
-                Intent(context, RelojService::class.java).setAction(ACCION_REINTENTAR),
-            )
+            context.startService(Intent(context, RelojService::class.java).setAction(ACCION_REINTENTAR))
         }
     }
 }

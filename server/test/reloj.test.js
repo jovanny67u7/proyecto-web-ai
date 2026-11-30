@@ -24,6 +24,7 @@ const BASE = `http://localhost:${PORT}`;
 const WS_URL = `ws://localhost:${PORT}/ws/reloj`;
 const JWT_SECRET = 'secreto-de-pruebas';
 const DEVICE_TOKEN = 'token-reloj-pruebas';
+const MODULOS = ['Respuestas en WhatsApp', 'Agenda en Google Calendar', 'Reportes', 'Duplicado', 'Sin conexión'];
 
 let servidor;
 let tokenUsuario;
@@ -75,10 +76,10 @@ before(async () => {
   const rolUser = await prisma.rol.upsert({ where: { nombre: 'USER' }, update: {}, create: { nombre: 'USER' } });
   const rolAdmin = await prisma.rol.upsert({ where: { nombre: 'ADMIN' }, update: {}, create: { nombre: 'ADMIN' } });
   const categoria = await prisma.categoria.upsert({ where: { nombre: 'Pruebas' }, update: {}, create: { nombre: 'Pruebas' } });
-  producto = await prisma.producto.findFirst({ where: { nombre: 'Chatbot IA (pruebas)' } })
-    || await prisma.producto.create({
-      data: { nombre: 'Chatbot IA (pruebas)', descripcion: 'x', caracteristicas: '[]', categoriaId: categoria.id },
-    });
+  // Producto nuevo en cada corrida para que la ventana de duplicados no afecte.
+  producto = await prisma.producto.create({
+    data: { nombre: 'Chatbot IA (pruebas)', descripcion: 'x', caracteristicas: JSON.stringify(MODULOS), categoriaId: categoria.id },
+  });
 
   const usuario = await prisma.usuario.upsert({
     where: { email: 'cliente@pruebas.test' },
@@ -129,7 +130,7 @@ test('cotización válida: 201, evento emitido al reloj y ack guarda entregadaEn
   await limpiarPendientes();
   const reloj = await conectarReloj();
   try {
-    const modulos = [`Módulo ${Date.now()}`];
+    const modulos = [MODULOS[0], MODULOS[1]];
     const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: modulos, telefono: '+52 442 123 4567' }, tokenUsuario);
     assert.equal(res.status, 201);
     const cotizacion = await res.json();
@@ -181,7 +182,7 @@ test('cotización duplicada: 409 y no se emite un segundo evento', async () => {
   await limpiarPendientes();
   const reloj = await conectarReloj();
   try {
-    const body = { productoId: producto.id, modulosSeleccionados: [`Dup ${Date.now()}`] };
+    const body = { productoId: producto.id, modulosSeleccionados: [MODULOS[3]] };
     assert.equal((await post('/api/cotizaciones', body, tokenUsuario)).status, 201);
     const segunda = await post('/api/cotizaciones', body, tokenUsuario);
     assert.equal(segunda.status, 409);
@@ -195,7 +196,7 @@ test('cotización duplicada: 409 y no se emite un segundo evento', async () => {
 
 test('pendientes: lo emitido sin reloj llega al reconectar, una sola vez', async () => {
   await limpiarPendientes();
-  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [`Offline ${Date.now()}`] }, tokenUsuario);
+  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[4]] }, tokenUsuario);
   assert.equal(res.status, 201);
   const { id } = await res.json();
   await esperar(500); // deja que se cree la notificación
@@ -230,4 +231,62 @@ test('POST /api/dev/notificacion-prueba: 401 sin token, 403 sin rol ADMIN, 202 c
   } finally {
     await cerrar(reloj);
   }
+});
+
+test('un segundo dispositivo con el mismo token se rechaza mientras el primero sigue conectado', async () => {
+  const reloj = await conectarReloj();
+  try {
+    await assert.rejects(conectarReloj(), /409/);
+  } finally {
+    await cerrar(reloj);
+  }
+  const otra = await conectarReloj();
+  await cerrar(otra);
+});
+
+test('el ack de una notificación que no se envió a esa conexión se ignora', async () => {
+  await limpiarPendientes();
+  const reloj = await conectarReloj();
+  try {
+    await esperar(300);
+    const ajena = await prisma.notificacion.create({ data: { evento: 'nueva_cotizacion', origen: 'prueba', payload: { nombre: 'Ajena' } } });
+    reloj.send(JSON.stringify({ tipo: 'ack', notificacionId: ajena.id }));
+    await esperar(600);
+    const tras = await prisma.notificacion.findUnique({ where: { id: ajena.id } });
+    assert.equal(tras.entregadaEn, null);
+  } finally {
+    await cerrar(reloj);
+    await limpiarPendientes();
+  }
+});
+
+test('dispositivos: alta con token propio, conexión y revocación', async () => {
+  assert.equal((await post('/api/dispositivos', { nombre: 'Reloj 2' }, tokenUsuario)).status, 403);
+  const res = await post('/api/dispositivos', { nombre: 'Reloj 2' }, tokenAdmin);
+  assert.equal(res.status, 201);
+  const { id, token } = await res.json();
+  assert.ok(token.length >= 40);
+  const guardado = await prisma.dispositivo.findUnique({ where: { id } });
+  assert.notEqual(guardado.tokenHash, token);
+
+  const reloj = await conectarReloj({ Authorization: `Bearer ${token}` });
+  const cerrado = new Promise((r) => reloj.once('close', (codigo) => r(codigo)));
+  const revocar = await fetch(`${BASE}/api/dispositivos/${id}/revocar`, { method: 'PATCH', headers: { Authorization: `Bearer ${tokenAdmin}` } });
+  assert.equal(revocar.status, 200);
+  assert.equal(await cerrado, 4001);
+  await assert.rejects(conectarReloj({ Authorization: `Bearer ${token}` }), /401/);
+});
+
+test('cerrar sesión invalida el token', async () => {
+  const usuario = await prisma.usuario.findUnique({ where: { email: 'cliente@pruebas.test' } });
+  const token = jwt.sign({ id: usuario.id, nombre: usuario.nombre, email: usuario.email, roles: ['USER'] }, JWT_SECRET, { expiresIn: '2h', jwtid: `prueba-${Date.now()}` });
+  const me = () => fetch(`${BASE}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
+  assert.equal((await me()).status, 200);
+  assert.equal((await post('/api/auth/logout', {}, token)).status, 200);
+  assert.equal((await me()).status, 401);
+});
+
+test('cotización con un módulo que no pertenece al producto: 400', async () => {
+  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[2], 'Módulo inventado'] }, tokenUsuario);
+  assert.equal(res.status, 400);
 });

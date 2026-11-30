@@ -17,12 +17,41 @@ const INTERVALO_PING_MS = 25_000;
 const eventos = new EventEmitter();
 const relojes = new Set(); // sockets autenticados y vivos
 
-function tokenValido(recibido) {
-  const esperado = process.env.DEVICE_TOKEN;
-  if (!esperado || !recibido) return false;
-  const a = Buffer.from(String(recibido));
-  const b = Buffer.from(esperado);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+const conexiones = new Map(); // dispositivoId -> socket activo
+
+const hashToken = (token) => crypto.createHash('sha256').update(String(token)).digest('hex');
+
+async function buscarDispositivo(token) {
+  if (!token) return null;
+  const dispositivo = await prisma.dispositivo.findUnique({ where: { tokenHash: hashToken(token) } });
+  return dispositivo?.activo ? dispositivo : null;
+}
+
+// DEVICE_TOKEN queda como token del primer reloj. Si ya se revocó, no se reactiva.
+async function registrarDispositivoInicial() {
+  const token = process.env.DEVICE_TOKEN;
+  if (!token) return;
+  await prisma.dispositivo.upsert({
+    where: { tokenHash: hashToken(token) },
+    update: {},
+    create: { nombre: 'Reloj principal', tokenHash: hashToken(token) },
+  });
+}
+
+// Responde si el socket anterior del mismo reloj sigue vivo (contesta el ping en 3 s).
+function sigueVivo(ws) {
+  if (ws.readyState !== WebSocket.OPEN) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const alPong = () => { clearTimeout(limite); resolve(true); };
+    const limite = setTimeout(() => { ws.off('pong', alPong); resolve(false); }, 3000);
+    ws.once('pong', alPong);
+    ws.ping();
+  });
+}
+
+function rechazar(socket, codigo, texto) {
+  socket.write(`HTTP/1.1 ${codigo} ${texto}\r\nConnection: close\r\n\r\n`);
+  socket.destroy();
 }
 
 // El reloj puede mandar el token como header (preferido) o como ?token=.
@@ -54,9 +83,13 @@ async function reenviarPendientes(ws) {
   if (pendientes.length) console.log(`[reloj] ${pendientes.length} pendiente(s) reenviada(s)`);
 }
 
-async function registrarAck(notificacionId) {
+async function registrarAck(ws, notificacionId) {
   const id = Number(notificacionId);
   if (!Number.isInteger(id) || id <= 0) return;
+  if (!ws.enviadas.has(id)) {
+    console.warn(`[reloj] ack ignorado: la notificación ${id} no se envió al dispositivo ${ws.dispositivo.id}`);
+    return;
+  }
   // updateMany con entregadaEn: null => idempotente: un ack repetido no
   // sobrescribe la primera hora de entrega.
   const { count } = await prisma.notificacion.updateMany({
@@ -68,24 +101,44 @@ async function registrarAck(notificacionId) {
 
 function adjuntarCanalReloj(server) {
   const wss = new WebSocketServer({ noServer: true });
+  const inicial = registrarDispositivoInicial()
+    .catch((e) => console.error('[reloj] no se pudo registrar DEVICE_TOKEN:', e.message));
 
-  server.on('upgrade', (req, socket, head) => {
+  server.on('upgrade', async (req, socket, head) => {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname !== RUTA_WS) return socket.destroy();
 
-    if (!tokenValido(extraerToken(req, url))) {
-      socket.write('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
-      return socket.destroy();
+    await inicial;
+    let dispositivo;
+    try {
+      dispositivo = await buscarDispositivo(extraerToken(req, url));
+    } catch (e) {
+      console.error('[reloj] no se pudo validar el dispositivo:', e.message);
+      return rechazar(socket, 503, 'Service Unavailable');
     }
+    if (!dispositivo) return rechazar(socket, 401, 'Unauthorized');
 
-    wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
+    const anterior = conexiones.get(dispositivo.id);
+    if (anterior && await sigueVivo(anterior)) {
+      console.warn(`[reloj] segunda conexión rechazada para el dispositivo ${dispositivo.id}`);
+      return rechazar(socket, 409, 'Conflict');
+    }
+    if (anterior) anterior.terminate();
+
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      ws.dispositivo = dispositivo;
+      wss.emit('connection', ws, req);
+    });
   });
 
   wss.on('connection', (ws) => {
     ws.vivo = true;
     ws.enviadas = new Set();
     relojes.add(ws);
-    console.log(`[reloj] conectado (${relojes.size} en línea)`);
+    conexiones.set(ws.dispositivo.id, ws);
+    console.log(`[reloj] dispositivo ${ws.dispositivo.id} conectado (${relojes.size} en línea)`);
+    prisma.dispositivo.update({ where: { id: ws.dispositivo.id }, data: { ultimaConexion: new Date() } })
+      .catch((e) => console.error('[reloj] error guardando la conexión:', e.message));
 
     ws.on('pong', () => { ws.vivo = true; });
 
@@ -93,7 +146,7 @@ function adjuntarCanalReloj(server) {
       let msg;
       try { msg = JSON.parse(data.toString()); } catch { return; }
       if (msg.tipo === 'ack') {
-        registrarAck(msg.notificacionId).catch((e) => console.error('[reloj] error en ack:', e));
+        registrarAck(ws, msg.notificacionId).catch((e) => console.error('[reloj] error en ack:', e));
       } else if (msg.tipo === 'ping') {
         ws.send(JSON.stringify({ tipo: 'pong' }));
       }
@@ -101,6 +154,7 @@ function adjuntarCanalReloj(server) {
 
     ws.on('close', () => {
       relojes.delete(ws);
+      if (conexiones.get(ws.dispositivo.id) === ws) conexiones.delete(ws.dispositivo.id);
       console.log(`[reloj] desconectado (${relojes.size} en línea)`);
     });
     ws.on('error', (e) => console.error('[reloj] error de socket:', e.message));
@@ -119,9 +173,6 @@ function adjuntarCanalReloj(server) {
   }, INTERVALO_PING_MS);
   wss.on('close', () => clearInterval(intervalo));
 
-  if (!process.env.DEVICE_TOKEN) {
-    console.warn('⚠️  DEVICE_TOKEN no está definido: el canal /ws/reloj rechazará todas las conexiones.');
-  }
   return wss;
 }
 
@@ -145,4 +196,10 @@ eventos.on('lead', async ({ evento, origen, cotizacionId = null, ...datos }) => 
   }
 });
 
-module.exports = { adjuntarCanalReloj, emitirLead, eventos, relojesConectados: () => relojes.size, RUTA_WS };
+// Al revocar un reloj se corta su conexión en ese momento.
+function desconectarDispositivo(id) {
+  const ws = conexiones.get(id);
+  if (ws) ws.close(4001, 'Dispositivo revocado');
+}
+
+module.exports = { adjuntarCanalReloj, hashToken, desconectarDispositivo, dispositivoConectado: (id) => conexiones.has(id), emitirLead, eventos, relojesConectados: () => relojes.size, RUTA_WS };

@@ -8,6 +8,7 @@ import ai.asidesimple.reloj.ui.PantallaSinConexion
 import ai.asidesimple.reloj.ui.PantallaTarjeta
 import ai.asidesimple.reloj.ui.TemaReloj
 import android.Manifest
+import android.app.KeyguardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -26,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.delay
 
 enum class Pantalla { REPOSO, TARJETA, ACCIONES, DETALLES, HISTORIAL }
 
@@ -69,6 +71,34 @@ fun AppReloj() {
     val historial by EstadoReloj.historial.collectAsState()
     val leadActivo by EstadoReloj.leadActivo.collectAsState()
     var pantalla by remember { mutableStateOf(Pantalla.REPOSO) }
+    val guardia = remember { contexto.getSystemService(KeyguardManager::class.java) }
+    var bloqueado by remember { mutableStateOf(guardia.isKeyguardLocked) }
+
+    // La actividad puede verse sobre la pantalla bloqueada: si el reloj se
+    // bloquea con datos abiertos, se regresa a la tarjeta privada.
+    LaunchedEffect(Unit) {
+        while (true) {
+            bloqueado = guardia.isKeyguardLocked
+            delay(1_000)
+        }
+    }
+    LaunchedEffect(bloqueado) {
+        if (bloqueado && pantalla in setOf(Pantalla.ACCIONES, Pantalla.DETALLES, Pantalla.HISTORIAL)) {
+            pantalla = if (EstadoReloj.leadActivo.value != null) Pantalla.TARJETA else Pantalla.REPOSO
+        }
+    }
+    val conDesbloqueo: (() -> Unit) -> Unit = { accion ->
+        if (!guardia.isKeyguardLocked) {
+            accion()
+        } else {
+            guardia.requestDismissKeyguard(contexto as ComponentActivity, object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() {
+                    bloqueado = false
+                    accion()
+                }
+            })
+        }
+    }
 
     // Un lead nuevo (o elegido del historial) abre su tarjeta; null vuelve a reposo.
     LaunchedEffect(leadActivo) {
@@ -87,7 +117,7 @@ fun AppReloj() {
     val lead = leadActivo
     when {
         pantalla == Pantalla.TARJETA && lead != null ->
-            PantallaTarjeta(lead) { pantalla = Pantalla.ACCIONES }
+            PantallaTarjeta(lead, privado = bloqueado) { conDesbloqueo { pantalla = Pantalla.ACCIONES } }
 
         pantalla == Pantalla.ACCIONES && lead != null ->
             PantallaAcciones(
@@ -102,12 +132,20 @@ fun AppReloj() {
             PantallaDetalles(lead) { pantalla = Pantalla.ACCIONES }
 
         pantalla == Pantalla.HISTORIAL ->
-            PantallaHistorial(historial) { EstadoReloj.mostrar(it) }
+            PantallaHistorial(
+                historial,
+                alElegir = { EstadoReloj.mostrar(it) },
+                alBorrar = {
+                    Almacen(contexto).borrar()
+                    EstadoReloj.cargarHistorial(emptyList())
+                    pantalla = Pantalla.REPOSO
+                },
+            )
 
         !hayRed ->
             PantallaSinConexion { RelojService.reintentar(contexto) }
 
         else ->
-            PantallaReposo(canal, historial) { pantalla = Pantalla.HISTORIAL }
+            PantallaReposo(canal, historial) { conDesbloqueo { pantalla = Pantalla.HISTORIAL } }
     }
 }

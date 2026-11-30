@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const crypto = require('crypto');
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -15,6 +16,7 @@ const clientesRouter = require('./routes/clientes');
 const usuariosRouter = require('./routes/usuarios');
 const cotizacionesRouter = require('./routes/cotizaciones');
 const estadisticasRouter = require('./routes/estadisticas');
+const dispositivosRouter = require('./routes/dispositivos');
 const { adjuntarCanalReloj, emitirLead, relojesConectados } = require('./realtime/reloj');
 
 const app = express();
@@ -122,7 +124,7 @@ app.post('/api/auth/login', async (req, res) => {
       token = jwt.sign(
         { id: usuario.id, nombre: usuario.nombre, email: usuario.email, roles },
         JWT_SECRET,
-        { expiresIn: '2h' }
+        { expiresIn: '2h', jwtid: crypto.randomUUID() }
       );
     } catch (jwtError) {
       // Aislado del resto de la lógica: si esto falla, casi siempre es porque
@@ -144,7 +146,18 @@ app.post('/api/auth/login', async (req, res) => {
 
 // -------------------- LOGOUT --------------------
 
-app.post('/api/auth/logout', verificarToken, (req, res) => {
+// El jti queda bloqueado hasta que el token venza; después se limpia.
+app.post('/api/auth/logout', verificarToken, async (req, res) => {
+  const { jti, exp } = req.usuario;
+  if (jti && exp) {
+    try {
+      await prisma.tokenRevocado.upsert({ where: { jti }, update: {}, create: { jti, expiraEn: new Date(exp * 1000) } });
+      await prisma.tokenRevocado.deleteMany({ where: { expiraEn: { lt: new Date() } } });
+    } catch (error) {
+      console.error('Error en /api/auth/logout:', error);
+      return res.status(500).json({ error: 'No se pudo cerrar la sesión.' });
+    }
+  }
   return res.json({ mensaje: 'Sesión cerrada correctamente.' });
 });
 
@@ -176,6 +189,7 @@ app.use('/api/clientes', clientesRouter);
 app.use('/api/usuarios', usuariosRouter);
 app.use('/api/cotizaciones', cotizacionesRouter);
 app.use('/api/estadisticas', estadisticasRouter);
+app.use('/api/dispositivos', dispositivosRouter);
 
 // -------------------- SALUD Y PRUEBAS DEL RELOJ --------------------
 app.get('/api/salud', async (req, res) => {

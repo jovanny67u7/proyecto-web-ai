@@ -20,6 +20,10 @@ async function verificarToken(req, res, next) {
   try {
     const payload = jwt.verify(token, JWT_SECRET);
 
+    if (payload.jti && await prisma.tokenRevocado.findUnique({ where: { jti: payload.jti } })) {
+      return res.status(401).json({ error: 'La sesión fue cerrada. Inicia sesión nuevamente.' });
+    }
+
     const usuario = await prisma.usuario.findUnique({
       where: { id: payload.id },
       select: { activo: true },

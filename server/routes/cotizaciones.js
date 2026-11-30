@@ -54,6 +54,14 @@ router.post('/', verificarToken, async (req, res) => {
       return res.status(400).json({ error: 'El producto no existe.', errores: ['El producto no existe.'] });
     }
 
+    let catalogo = [];
+    try { catalogo = JSON.parse(producto.caracteristicas); } catch { /* producto sin módulos válidos */ }
+    const ajenos = modulosSeleccionados.filter((m) => !catalogo.includes(m));
+    if (ajenos.length) {
+      const error = 'Hay módulos que no pertenecen a este producto.';
+      return res.status(400).json({ error, errores: [error] });
+    }
+
     const modulosJson = JSON.stringify(modulosSeleccionados);
     const duplicada = await prisma.cotizacion.findFirst({
       where: {
