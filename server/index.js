@@ -195,13 +195,22 @@ app.get('/api/salud', async (req, res) => {
 
 // Dispara una notificación falsa al reloj. Solo ADMIN (JWT de administrador).
 app.post('/api/dev/notificacion-prueba', verificarToken, autorizarRoles('ADMIN'), (req, res) => {
-  const { nombre = 'Cliente de prueba', servicio = 'Chatbot IA', telefono = '524420000000', evento } = req.body || {};
+  const {
+    nombre = 'Cliente de prueba',
+    correo = 'cliente.prueba@ejemplo.com',
+    servicio = 'Chatbot IA',
+    modulos = ['Respuestas en WhatsApp', 'Agenda en Google Calendar'],
+    telefono = '524420000000',
+    evento,
+  } = req.body || {};
   res.status(202).json({ mensaje: 'Notificación de prueba en camino.', relojesConectados: relojesConectados() });
   emitirLead({
     evento: evento === 'nueva_compra' ? 'nueva_compra' : 'nueva_cotizacion',
     origen: 'prueba',
     nombre,
+    correo,
     servicio,
+    modulos: Array.isArray(modulos) ? modulos.map(String) : [],
     telefono,
     hora: new Date().toISOString(),
   });

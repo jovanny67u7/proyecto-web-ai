@@ -88,7 +88,9 @@ router.post('/', verificarToken, async (req, res) => {
       origen: 'cotizacion',
       cotizacionId: cotizacion.id,
       nombre: req.usuario.nombre,
+      correo: req.usuario.email,
       servicio: producto.nombre,
+      modulos: modulosSeleccionados,
       telefono: telefonoLimpio,
       hora: cotizacion.fecha.toISOString(),
     });

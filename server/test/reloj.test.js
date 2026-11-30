@@ -139,6 +139,8 @@ test('cotización válida: 201, evento emitido al reloj y ack guarda entregadaEn
     assert.equal(msg.payload.nombre, 'Ana Cliente');
     assert.equal(msg.payload.servicio, 'Chatbot IA (pruebas)');
     assert.equal(msg.payload.telefono, '+524421234567');
+    assert.ok(msg.payload.correo.includes('@'));
+    assert.deepEqual(msg.payload.modulos, modulos);
     assert.ok(Number.isInteger(msg.payload.notificacionId));
     assert.ok(!Number.isNaN(Date.parse(msg.payload.hora)));
 

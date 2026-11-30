@@ -162,18 +162,79 @@ fun PantallaTarjeta(lead: Lead, alTocar: () -> Unit) {
 // -------------------- ACCIONES --------------------
 
 @Composable
-fun PantallaAcciones(lead: Lead, alLlamar: () -> Unit, alWhatsapp: () -> Unit, alDescartar: () -> Unit) {
+fun PantallaAcciones(
+    lead: Lead,
+    alLlamar: () -> Unit,
+    alWhatsapp: () -> Unit,
+    alVerDetalles: () -> Unit,
+    alDescartar: () -> Unit,
+) {
     Redondo {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(lead.nombre, color = Gris, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BotonCircular("Llamar", R.drawable.ic_llamar, Verde, Negro, habilitado = lead.telefono != null, alTocar = alLlamar)
                 BotonCircular("WhatsApp", R.drawable.ic_whatsapp, Verde, Negro, habilitado = lead.telefono != null, alTocar = alWhatsapp)
             }
-            BotonCircular("Ahora no", R.drawable.ic_cerrar, GrisOscuro, Blanco, alTocar = alDescartar)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BotonCircular("Detalles", R.drawable.ic_detalles, Blanco, Negro, alTocar = alVerDetalles)
+                BotonCircular("Ahora no", R.drawable.ic_cerrar, GrisOscuro, Blanco, alTocar = alDescartar)
+            }
+        }
+    }
+}
+
+// -------------------- DETALLES DEL CLIENTE --------------------
+
+@Composable
+private fun Dato(titulo: String, valor: String) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(titulo, color = Gris, fontSize = 10.sp)
+        Text(valor, color = Blanco, fontSize = 13.sp)
+    }
+}
+
+@Composable
+fun PantallaDetalles(lead: Lead, alVolver: () -> Unit) {
+    ScalingLazyColumn(
+        modifier = Modifier.fillMaxSize().background(Negro),
+        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 30.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        item { Text("Detalles del cliente", color = Verde, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+        item { Dato("Nombre", lead.nombre) }
+        item { Dato("Correo", lead.correo ?: "No disponible") }
+        item { Dato("Teléfono", lead.telefono ?: "No proporcionado") }
+        item { Dato(if (lead.tipo == Lead.TIPO_COMPRA) "Producto" else "Solicitó cotización de", lead.servicio) }
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text("Módulos seleccionados", color = Gris, fontSize = 10.sp)
+                if (lead.modulos.isEmpty()) {
+                    Text("Sin módulos registrados", color = Blanco, fontSize = 13.sp)
+                }
+                lead.modulos.forEach { Text("• $it", color = Blanco, fontSize = 13.sp) }
+            }
+        }
+        item { Dato("Recibido", "${formatoFecha.format(lead.hora)} · ${horaCorta(lead.hora)}") }
+        if (lead.leadId != null) {
+            item { Dato("Folio", "Cotización #${lead.leadId}") }
+        }
+        item {
+            Text(
+                "Volver",
+                color = Negro,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .padding(top = 6.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Verde)
+                    .clickable(role = Role.Button, onClick = alVolver)
+                    .padding(horizontal = 22.dp, vertical = 8.dp),
+            )
         }
     }
 }

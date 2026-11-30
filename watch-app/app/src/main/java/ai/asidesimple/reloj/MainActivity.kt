@@ -1,6 +1,7 @@
 package ai.asidesimple.reloj
 
 import ai.asidesimple.reloj.ui.PantallaAcciones
+import ai.asidesimple.reloj.ui.PantallaDetalles
 import ai.asidesimple.reloj.ui.PantallaHistorial
 import ai.asidesimple.reloj.ui.PantallaReposo
 import ai.asidesimple.reloj.ui.PantallaSinConexion
@@ -26,7 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 
-enum class Pantalla { REPOSO, TARJETA, ACCIONES, HISTORIAL }
+enum class Pantalla { REPOSO, TARJETA, ACCIONES, DETALLES, HISTORIAL }
 
 class MainActivity : ComponentActivity() {
     private val pedirPermiso = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
@@ -77,6 +78,7 @@ fun AppReloj() {
     BackHandler(enabled = pantalla != Pantalla.REPOSO) {
         when (pantalla) {
             Pantalla.ACCIONES -> pantalla = Pantalla.TARJETA
+            Pantalla.DETALLES -> pantalla = Pantalla.ACCIONES
             Pantalla.TARJETA -> EstadoReloj.mostrar(null)
             else -> pantalla = Pantalla.REPOSO
         }
@@ -92,8 +94,12 @@ fun AppReloj() {
                 lead,
                 alLlamar = { Acciones.llamar(contexto, lead) },
                 alWhatsapp = { Acciones.whatsapp(contexto, lead) },
+                alVerDetalles = { pantalla = Pantalla.DETALLES },
                 alDescartar = { EstadoReloj.mostrar(null) },
             )
+
+        pantalla == Pantalla.DETALLES && lead != null ->
+            PantallaDetalles(lead) { pantalla = Pantalla.ACCIONES }
 
         pantalla == Pantalla.HISTORIAL ->
             PantallaHistorial(historial) { EstadoReloj.mostrar(it) }
