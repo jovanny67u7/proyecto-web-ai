@@ -94,9 +94,24 @@ async function registrarAck(ws, notificacionId) {
   // sobrescribe la primera hora de entrega.
   const { count } = await prisma.notificacion.updateMany({
     where: { id, entregadaEn: null },
-    data: { entregadaEn: new Date() },
+    data: { entregadaEn: new Date(), dispositivoId: ws.dispositivo.id },
   });
   if (count) console.log(`[reloj] ack notificacion ${id}`);
+}
+
+const CANALES_CONTACTO = ['LLAMADA', 'WHATSAPP'];
+
+// Solo cuenta el primer contacto y solo desde el reloj que confirmó el aviso.
+async function registrarContacto(ws, notificacionId, canal) {
+  const id = Number(notificacionId);
+  if (!Number.isInteger(id) || id <= 0 || !CANALES_CONTACTO.includes(canal)) return;
+  const { count } = await prisma.notificacion.updateMany({
+    where: { id, dispositivoId: ws.dispositivo.id, contactadoEn: null },
+    data: { contactadoEn: new Date(), canalContacto: canal },
+  });
+  if (count) console.log(`[reloj] contacto ${canal} notificacion ${id}`);
+  // El reloj guarda el contacto hasta recibir esta confirmación.
+  if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ tipo: 'contacto_ok', notificacionId: id }));
 }
 
 function adjuntarCanalReloj(server) {
@@ -147,6 +162,8 @@ function adjuntarCanalReloj(server) {
       try { msg = JSON.parse(data.toString()); } catch { return; }
       if (msg.tipo === 'ack') {
         registrarAck(ws, msg.notificacionId).catch((e) => console.error('[reloj] error en ack:', e));
+      } else if (msg.tipo === 'contacto') {
+        registrarContacto(ws, msg.notificacionId, msg.canal).catch((e) => console.error('[reloj] error en contacto:', e));
       } else if (msg.tipo === 'ping') {
         ws.send(JSON.stringify({ tipo: 'pong' }));
       }

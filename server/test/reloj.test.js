@@ -290,3 +290,31 @@ test('cotización con un módulo que no pertenece al producto: 400', async () =>
   const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[2], 'Módulo inventado'] }, tokenUsuario);
   assert.equal(res.status, 400);
 });
+
+test('contacto: se guarda la hora y el canal solo desde el reloj que confirmó el aviso', async () => {
+  await limpiarPendientes();
+  const reloj = await conectarReloj();
+  try {
+    const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[1], MODULOS[2]], telefono: '4421234567' }, tokenUsuario);
+    assert.equal(res.status, 201);
+    const { id } = await res.json();
+    const msg = await esperarMensaje(reloj, (m) => m.payload?.leadId === id);
+    const notificacionId = msg.payload.notificacionId;
+    reloj.send(JSON.stringify({ tipo: 'contacto', notificacionId, canal: 'LLAMADA' }));
+    await esperar(400);
+    let n = await prisma.notificacion.findUnique({ where: { id: notificacionId } });
+    assert.equal(n.contactadoEn, null, 'sin ack no cuenta el contacto');
+
+    reloj.send(JSON.stringify({ tipo: 'ack', notificacionId }));
+    await esperar(400);
+    reloj.send(JSON.stringify({ tipo: 'contacto', notificacionId, canal: 'OTRO' }));
+    reloj.send(JSON.stringify({ tipo: 'contacto', notificacionId, canal: 'WHATSAPP' }));
+    await esperar(400);
+    n = await prisma.notificacion.findUnique({ where: { id: notificacionId } });
+    assert.equal(n.canalContacto, 'WHATSAPP');
+    assert.ok(reloj.mensajes.some((m) => m.tipo === 'contacto_ok' && m.notificacionId === notificacionId));
+    assert.ok(n.contactadoEn >= n.entregadaEn);
+  } finally {
+    await cerrar(reloj);
+  }
+});

@@ -118,6 +118,9 @@ model Notificacion {
   payload      Json
   emitidaEn    DateTime    @default(now())
   entregadaEn  DateTime?   // se llena al recibir el ack del reloj
+  dispositivoId Int?       // reloj que confirmó la entrega
+  contactadoEn DateTime?   // el vendedor pulsó Llamar o WhatsApp en el reloj
+  canalContacto String?    // "LLAMADA" | "WHATSAPP"
 
   @@index([entregadaEn])
   @@map("notificaciones")

@@ -122,8 +122,14 @@ fun AppReloj() {
         pantalla == Pantalla.ACCIONES && lead != null ->
             PantallaAcciones(
                 lead,
-                alLlamar = { Acciones.llamar(contexto, lead) },
-                alWhatsapp = { Acciones.whatsapp(contexto, lead) },
+                alLlamar = {
+                    Acciones.llamar(contexto, lead)
+                    if (lead.telefono != null) RelojService.registrarContacto(contexto, lead.notificacionId, "LLAMADA")
+                },
+                alWhatsapp = {
+                    Acciones.whatsapp(contexto, lead)
+                    if (lead.telefono != null) RelojService.registrarContacto(contexto, lead.notificacionId, "WHATSAPP")
+                },
                 alVerDetalles = { pantalla = Pantalla.DETALLES },
                 alDescartar = { EstadoReloj.mostrar(null) },
             )

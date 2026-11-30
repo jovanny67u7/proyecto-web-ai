@@ -31,6 +31,7 @@ class ClienteReloj(
     private val tareaConectar = Runnable { conectar() }
 
     private var socket: WebSocket? = null
+    private val contactosPendientes = linkedMapOf<Int, String>() // notificacionId -> mensaje
     private var intentos = 0
     private var activo = false
 
@@ -63,6 +64,22 @@ class ClienteReloj(
         return enviado
     }
 
+    /** Queda pendiente hasta que el servidor responde contacto_ok; se reenvía en cada conexión. */
+    fun enviarContacto(notificacionId: Int, canal: String) {
+        val mensaje = JSONObject().put("tipo", "contacto").put("notificacionId", notificacionId).put("canal", canal).toString()
+        contactosPendientes.putIfAbsent(notificacionId, mensaje)
+        socket?.send(mensaje)
+        Log.i(TAG, "Contacto $canal #$notificacionId")
+    }
+
+    /** Android avisó que no hay red: el socket ya no sirve aunque no se haya cerrado. */
+    fun redPerdida() {
+        val actual = socket ?: return
+        socket = null
+        actual.cancel()
+        EstadoReloj.cambiarCanal(EstadoCanal.DESCONECTADO)
+    }
+
     private fun conectar() {
         if (!activo || socket != null) return
         if (url.isBlank() || token.isBlank()) {
@@ -82,11 +99,19 @@ class ClienteReloj(
                 if (socket !== webSocket) return@post
                 intentos = 0
                 EstadoReloj.cambiarCanal(EstadoCanal.CONECTADO)
+                contactosPendientes.values.forEach { webSocket.send(it) }
                 Log.i(TAG, "Canal en vivo: CONECTADO")
             }
         }
 
         override fun onMessage(webSocket: WebSocket, text: String) {
+            val confirmado = runCatching {
+                JSONObject(text).takeIf { it.optString("tipo") == "contacto_ok" }?.getInt("notificacionId")
+            }.getOrNull()
+            if (confirmado != null) {
+                principal.post { contactosPendientes.remove(confirmado) }
+                return
+            }
             val lead = Lead.desdeJson(text) ?: return
             principal.post { alRecibirLead(lead) }
         }

@@ -31,11 +31,18 @@ class RelojService : Service() {
     private val alcance = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val red by lazy { getSystemService(ConnectivityManager::class.java) }
 
+    private var redActual: Network? = null
+
     private val callbackRed = object : ConnectivityManager.NetworkCallback() {
+        // Si cambia la red por defecto (datos -> Wi-Fi), Android apaga la anterior
+        // unos 30 s después sin avisar y el socket queda muerto: se reconecta ya.
         override fun onAvailable(network: Network) {
             principal.post {
-                Log.i(ClienteReloj.TAG, "Red disponible")
+                val cambio = redActual != null && redActual != network
+                redActual = network
+                Log.i(ClienteReloj.TAG, if (cambio) "Cambio de red: reconectando" else "Red disponible")
                 EstadoReloj.cambiarRed(true)
+                if (cambio) cliente.redPerdida()
                 cliente.reconectarYa()
             }
         }
@@ -46,7 +53,9 @@ class RelojService : Service() {
         override fun onLost(network: Network) {
             principal.post {
                 Log.i(ClienteReloj.TAG, "Red perdida")
+                redActual = null
                 EstadoReloj.cambiarRed(false)
+                cliente.redPerdida()
             }
         }
     }
@@ -82,7 +91,13 @@ class RelojService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACCION_REINTENTAR) cliente.reconectarYa()
+        when (intent?.action) {
+            ACCION_REINTENTAR -> cliente.reconectarYa()
+            ACCION_CONTACTO -> cliente.enviarContacto(
+                intent.getIntExtra(Avisos.EXTRA_NOTIFICACION_ID, -1),
+                intent.getStringExtra(EXTRA_CANAL) ?: return START_STICKY,
+            )
+        }
         return START_STICKY
     }
 
@@ -110,12 +125,24 @@ class RelojService : Service() {
 
     companion object {
         private const val ACCION_REINTENTAR = "ai.asidesimple.reloj.REINTENTAR"
+        private const val ACCION_CONTACTO = "ai.asidesimple.reloj.CONTACTO"
+        private const val EXTRA_CANAL = "canal"
 
         // Se llaman con la app en pantalla, así que basta startService; el
         // servicio pasa a primer plano en onCreate. Con startForegroundService
         // Android exige hacerlo en 10 s y un arranque lento cerraba la app.
         fun iniciar(context: Context) {
             context.startService(Intent(context, RelojService::class.java))
+        }
+
+        /** Avisa al servidor que el vendedor contactó al cliente (canal: LLAMADA o WHATSAPP). */
+        fun registrarContacto(context: Context, notificacionId: Int, canal: String) {
+            context.startService(
+                Intent(context, RelojService::class.java)
+                    .setAction(ACCION_CONTACTO)
+                    .putExtra(Avisos.EXTRA_NOTIFICACION_ID, notificacionId)
+                    .putExtra(EXTRA_CANAL, canal),
+            )
         }
 
         fun reintentar(context: Context) {

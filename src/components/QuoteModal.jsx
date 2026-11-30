@@ -8,6 +8,7 @@ const NUMERO_WHATSAPP = '524426150681';
 export default function QuoteModal({ producto, onClose }) {
   const usuario = obtenerUsuario();
   const [seleccionados, setSeleccionados] = useState([]);
+  const [telefono, setTelefono] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
 
@@ -23,13 +24,18 @@ export default function QuoteModal({ producto, onClose }) {
       setError('Selecciona al menos un módulo para continuar.');
       return;
     }
+    const telefonoLimpio = telefono.replace(/[\s()-]/g, '');
+    if (telefonoLimpio && !/^\+?[0-9]{10,15}$/.test(telefonoLimpio)) {
+      setError('El teléfono debe tener de 10 a 15 dígitos.');
+      return;
+    }
     setError('');
     setEnviando(true);
 
     try {
       await apiFetch('/api/cotizaciones', {
         method: 'POST',
-        body: { productoId: producto.id, modulosSeleccionados: seleccionados },
+        body: { productoId: producto.id, modulosSeleccionados: seleccionados, ...(telefonoLimpio && { telefono: telefonoLimpio }) },
       });
 
       const mensaje =
@@ -77,6 +83,19 @@ export default function QuoteModal({ producto, onClose }) {
               </label>
             ))}
           </div>
+
+          <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+            Teléfono para que te contactemos (opcional)
+            <input
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="442 123 4567"
+              value={telefono}
+              onChange={(e) => setTelefono(e.target.value)}
+              style={telefonoStyles}
+            />
+          </label>
 
           {error && <div style={errorStyles}>{error}</div>}
 
@@ -135,6 +154,18 @@ const checkboxLabelStyles = {
   border: '0.5px solid var(--border)',
   borderRadius: '0.6rem',
   padding: '0.75rem 1rem',
+};
+
+const telefonoStyles = {
+  display: 'block',
+  width: '100%',
+  marginTop: '0.4rem',
+  background: 'var(--surface-2)',
+  border: '0.5px solid var(--border)',
+  borderRadius: '0.6rem',
+  padding: '0.75rem 1rem',
+  color: 'var(--text)',
+  fontSize: '0.9rem',
 };
 
 const errorStyles = {

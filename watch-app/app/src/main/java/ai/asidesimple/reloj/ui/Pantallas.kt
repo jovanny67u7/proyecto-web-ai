@@ -4,7 +4,12 @@ import ai.asidesimple.reloj.EstadoCanal
 import ai.asidesimple.reloj.Lead
 import ai.asidesimple.reloj.R
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,6 +36,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -280,12 +288,30 @@ fun BotonCircular(
     habilitado: Boolean = true,
     alTocar: () -> Unit,
 ) {
+    // Al pulsar: el botón se encoge, aparece un halo y el reloj da un toque háptico.
+    val interaccion = remember { MutableInteractionSource() }
+    val presionado by interaccion.collectIsPressedAsState()
+    val escala by animateFloatAsState(if (presionado && habilitado) 0.88f else 1f, label = "escala")
+    val haptico = LocalHapticFeedback.current
     Column(
         modifier = Modifier
             .size(TAMANO_BOTON)
+            .graphicsLayer {
+                scaleX = escala
+                scaleY = escala
+            }
+            .then(if (presionado && habilitado) Modifier.border(3.dp, Blanco.copy(alpha = 0.7f), CircleShape) else Modifier)
             .clip(CircleShape)
             .background(if (habilitado) fondo else GrisOscuro)
-            .clickable(enabled = habilitado, role = Role.Button, onClick = alTocar),
+            .clickable(
+                interactionSource = interaccion,
+                indication = LocalIndication.current,
+                enabled = habilitado,
+                role = Role.Button,
+            ) {
+                haptico.performHapticFeedback(HapticFeedbackType.LongPress)
+                alTocar()
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
