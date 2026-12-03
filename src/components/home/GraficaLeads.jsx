@@ -35,7 +35,7 @@ export default function GraficaLeads() {
               <g
                 key={semana}
                 tabIndex={0}
-                role="button"
+                role="img"
                 aria-label={`${semana}: ${valor} prospectos`}
                 onMouseEnter={() => setActiva(i)}
                 onMouseLeave={() => setActiva(null)}
@@ -48,13 +48,22 @@ export default function GraficaLeads() {
                   d={`M${x} ${ALTO} V${y + r} Q${x} ${y} ${x + r} ${y} H${x + ANCHO_BARRA - r} Q${x + ANCHO_BARRA} ${y} ${x + ANCHO_BARRA} ${y + r} V${ALTO} Z`}
                   className={`grafica-barra${activa === null || activa === i ? '' : ' atenuada'}`}
                 />
-                {i === SEMANAS.length - 1 && (
-                  <text x={x + ANCHO_BARRA / 2} y={y - 6} textAnchor="middle" className="grafica-valor" aria-hidden="true">{valor}</text>
-                )}
-                <text x={i * PASO + PASO / 2} y={ALTO + 16} textAnchor="middle" className="grafica-eje" aria-hidden="true">{i + 1}</text>
               </g>
             );
           })}
+          <g aria-hidden="true">
+            {SEMANAS.map(([semana, valor], i) => {
+              const x = i * PASO + PASO / 2;
+              return (
+                <React.Fragment key={semana}>
+                  {i === SEMANAS.length - 1 && (
+                    <text x={x} y={ALTO - (valor / MAX) * ALTO - 6} textAnchor="middle" className="grafica-valor">{valor}</text>
+                  )}
+                  <text x={x} y={ALTO + 16} textAnchor="middle" className="grafica-eje">{i + 1}</text>
+                </React.Fragment>
+              );
+            })}
+          </g>
         </svg>
         {activa !== null && (
           <div className="grafica-tooltip" style={{ left: `${((activa * PASO + PASO / 2) / ancho) * 100}%` }} role="status">

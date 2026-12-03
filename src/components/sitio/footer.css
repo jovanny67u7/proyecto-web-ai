@@ -1,20 +1,23 @@
-.footer { background: var(--paper-2); border-top: 1px solid var(--line); padding: 4rem 0 0; overflow: hidden; }
+.footer { background: var(--night); color: var(--night-ink); padding: 4.5rem 0 3rem; }
+.footer-arriba { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; }
+.footer-logo { width: min(340px, 80%); height: auto; }
 .footer-columnas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .footer-columnas > * { display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-start; }
-.footer-titulo { font-family: var(--font-text); font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; letter-spacing: 0; }
-.footer a, .footer span { color: var(--ink-2); text-decoration: none; font-size: 0.95rem; }
-.footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
+.footer-titulo { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--night-ink); margin-bottom: 0.4rem; letter-spacing: 0; }
+.footer a, .footer span { color: var(--night-ink-2); text-decoration: none; font-size: 0.95rem; }
+.footer a:hover { color: var(--night-ink); text-decoration: underline; text-underline-offset: 0.3em; }
+.footer :focus-visible { outline-color: var(--turquesa); }
 .footer-redes { display: flex; gap: 0.6rem; margin-top: 0.6rem; }
 .footer-redes a {
-  width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%;
-  display: grid; place-items: center; color: var(--ink);
+  width: 38px; height: 38px; border: 1px solid #2A2D2B; border-radius: 50%;
+  display: grid; place-items: center; color: var(--night-ink);
 }
-.footer-redes a:hover { border-color: var(--ink); }
-.footer-frase { margin-top: 3rem; color: var(--ink-2); font-size: 0.9rem; }
-.footer-logo {
-  font-family: var(--font-display); color: var(--ink); line-height: 0.8;
-  font-size: clamp(3.4rem, 15.5vw, 13.4rem); letter-spacing: -0.045em;
-  margin: 1.5rem 0 0; padding-bottom: 0.18em; white-space: nowrap; max-width: none;
+.footer-redes a:hover { border-color: var(--night-ink); }
+.footer-abajo { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid #2A2D2B; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.footer-frase { color: var(--night-ink-2); font-size: 0.9rem; }
+.footer-linea { height: 3px; background: var(--grad); }
+@media (max-width: 900px) {
+  .footer-arriba { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .footer-columnas { grid-template-columns: 1fr; gap: 2.25rem; }

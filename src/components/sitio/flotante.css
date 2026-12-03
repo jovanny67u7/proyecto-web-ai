@@ -3,13 +3,13 @@
   width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--brand-hover);
   background: var(--brand); color: var(--brand-ink); cursor: pointer;
   display: grid; place-items: center;
-  box-shadow: 0 8px 18px -10px rgba(22, 21, 15, 0.55);
+  box-shadow: 0 8px 18px -10px rgba(10, 10, 10, 0.55);
 }
 .flotante-boton:hover { background: var(--brand-hover); }
 .flotante-x { font-size: 1.6rem; line-height: 1; }
 .flotante-menu {
   background: var(--paper-3); border: 1px solid var(--ink); border-radius: var(--radius);
-  overflow: hidden; width: 250px; box-shadow: 0 16px 30px -18px rgba(22, 21, 15, 0.5);
+  overflow: hidden; width: 250px; box-shadow: 0 16px 30px -18px rgba(10, 10, 10, 0.5);
 }
 .flotante-menu a, .flotante-menu button {
   display: flex; flex-direction: column; gap: 0.1rem; width: 100%; text-align: left;

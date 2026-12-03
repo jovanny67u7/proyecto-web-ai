@@ -7,10 +7,9 @@
 .nav-borde { border-bottom-color: var(--line); }
 .nav-fila { display: flex; align-items: center; gap: 2rem; height: 72px; }
 
-.nav-logo {
-  font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.02em;
-  color: var(--ink); text-decoration: none; line-height: 1;
-}
+.nav-logo { color: var(--ink); text-decoration: none; line-height: 1; }
+.logo { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; letter-spacing: -0.03em; white-space: nowrap; }
+.logo-ai { margin-left: 0.04em; font-weight: 700; }
 
 .nav-enlaces { display: flex; gap: 1.6rem; margin-left: auto; }
 .nav-enlaces a { color: var(--ink); text-decoration: none; font-size: 0.95rem; font-weight: 500; }

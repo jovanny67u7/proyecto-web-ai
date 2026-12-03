@@ -1,9 +1,9 @@
 .chat {
   position: fixed; right: 1.25rem; bottom: 5.25rem; z-index: 950;
   width: min(360px, calc(100vw - 2.5rem)); height: min(520px, calc(100vh - 7rem));
-  background: #EFEAE0; border: 1px solid var(--ink); border-radius: var(--radius);
+  background: var(--chat-fondo); border: 1px solid var(--ink); border-radius: var(--radius);
   display: flex; flex-direction: column; overflow: hidden;
-  box-shadow: 0 24px 40px -24px rgba(22, 21, 15, 0.55);
+  box-shadow: 0 24px 40px -24px rgba(10, 10, 10, 0.55);
 }
 .chat-cabecera {
   display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 0.9rem;
@@ -12,7 +12,7 @@
 .chat-cabecera strong { display: block; font-size: 0.95rem; }
 .chat-cabecera small { font-size: 0.75rem; opacity: 0.85; }
 .chat-avatar {
-  width: 34px; height: 34px; border-radius: 50%; background: var(--paper); color: var(--brand);
+  width: 34px; height: 34px; border-radius: 50%; background: var(--grad); color: var(--ink);
   display: grid; place-items: center; font-family: var(--font-display); font-size: 1.1rem;
 }
 .chat-cerrar {

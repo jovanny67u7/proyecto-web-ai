@@ -3,14 +3,15 @@ import Marca from '../components/sitio/Marca';
 import NotaMargen from '../components/sitio/NotaMargen';
 
 const COLORES = [
-  ['--paper', '#F3EFE6', 'Fondo principal'],
-  ['--paper-2', '#E9E3D6', 'Secciones alternas'],
-  ['--ink', '#16150F', 'Texto'],
-  ['--ink-2', '#5A564C', 'Texto secundario'],
-  ['--line', '#D6CFBF', 'Bordes'],
-  ['--brand', '#1F6B45', 'Botón principal'],
-  ['--highlight', '#FFD84A', 'Marcatextos (solo fondo)'],
-  ['--night', '#121410', 'Lienzo de flujos'],
+  ['--verde', '#4AAF49', 'Inicio del degradado del "AI"'],
+  ['--turquesa', '#3AB596', 'Centro del degradado'],
+  ['--azul', '#2DBBEA', 'Final del degradado'],
+  ['--ink', '#0A0A0A', 'Texto y botón principal'],
+  ['--ink-2', '#4F5552', 'Texto secundario'],
+  ['--acento', '#157A62', 'Texto o íconos chicos de color'],
+  ['--paper-2', '#F3F5F4', 'Secciones alternas'],
+  ['--line', '#E1E4E2', 'Bordes'],
+  ['--night', '#000000', 'Sección oscura y footer'],
 ];
 
 // Solo existe en desarrollo (ver App.jsx): sirve para revisar el sistema visual.
@@ -35,8 +36,8 @@ export default function Styleguide() {
         <h2>H2 · Así trabajamos contigo</h2>
         <h3>H3 · Bots de WhatsApp, Instagram y Messenger</h3>
         <h4>H4 · Diagnóstico</h4>
-        <p>Texto normal en Manrope a 17 px. Contestas lo mismo 40 veces al día y los datos del cliente viven en cinco chats distintos.</p>
-        <p className="texto-2">Texto secundario: contraste de 6.4 a 1 sobre el papel.</p>
+        <p>Texto normal en Roboto a 17 px. Contestas lo mismo 40 veces al día y los datos del cliente viven en cinco chats distintos.</p>
+        <p className="texto-2">Texto secundario: contraste de 7.6 a 1 sobre blanco.</p>
         <p className="mono">Nombre · Personas · Fecha · Estado: Confirmada</p>
       </div>
 
@@ -44,7 +45,7 @@ export default function Styleguide() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1rem', margin: '2rem 0 4rem' }}>
         {COLORES.map(([nombre, hex, uso]) => (
           <div key={nombre} style={{ border: '1px solid var(--line)', borderRadius: 'var(--radius)', overflow: 'hidden', background: 'var(--paper-3)' }}>
-            <div style={{ height: 72, background: `var(${nombre})` }} />
+            <div style={{ height: 72, background: `var(${nombre})`, borderBottom: '1px solid var(--line)' }} />
             <div style={{ padding: '0.75rem 1rem' }}>
               <div className="mono">{nombre} {hex}</div>
               <div className="texto-2" style={{ fontSize: '0.9rem' }}>{uso}</div>

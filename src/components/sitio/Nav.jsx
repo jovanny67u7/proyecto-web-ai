@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { NAV, urlWhatsappVentas } from '../../content/home';
 import { obtenerUsuario, limpiarSesion } from '../../utils/authApi';
+import Logo from './Logo';
 import './nav.css';
 
 function Cuenta({ alNavegar }) {
@@ -47,7 +48,7 @@ export default function Nav() {
   return (
     <header className={`nav${conBorde ? ' nav-borde' : ''}`}>
       <div className="container nav-fila">
-        <Link to="/" className="nav-logo" onClick={cerrar} aria-label="asídesimple, ir al inicio">asídesimple</Link>
+        <Link to="/" className="nav-logo" onClick={cerrar} aria-label="asídesimple AI, ir al inicio"><Logo /></Link>
 
         {!enPanel && (
           <nav className="nav-enlaces" aria-label="Principal">

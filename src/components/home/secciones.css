@@ -8,18 +8,18 @@
   padding: 1.25rem 0; border-bottom: 1px solid var(--line); align-items: baseline;
 }
 .ad-encabezado { padding: 0.8rem 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-2); }
-.ad-encabezado span:last-child { color: var(--brand); }
+.ad-encabezado span:last-child { color: var(--acento); }
 .ad-antes { color: var(--ink-2); font-size: 1.1rem; }
-.ad-antes s { text-decoration-thickness: 1.5px; text-decoration-color: rgba(22, 21, 15, 0.55); }
+.ad-antes s { text-decoration-thickness: 1.5px; text-decoration-color: rgba(10, 10, 10, 0.55); }
 .ad-despues { display: flex; gap: 0.6rem; align-items: baseline; font-size: 1.1rem; font-weight: 500; }
-.ad-despues svg { color: var(--brand); flex: none; position: relative; top: 3px; }
+.ad-despues svg { color: var(--acento); flex: none; position: relative; top: 3px; }
 
 /* --- Industrias (lienzo oscuro) --- */
 .industrias .lead { margin-bottom: 2rem; }
 .ind-pestanas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
 .ind-pestanas button {
   font: inherit; font-size: 0.95rem; color: var(--night-ink); background: transparent;
-  border: 1px solid #3A3D35; border-radius: 999px; padding: 0.55rem 1rem; cursor: pointer;
+  border: 1px solid #2A2D2B; border-radius: 999px; padding: 0.55rem 1rem; cursor: pointer;
 }
 .ind-pestanas button:hover { border-color: var(--night-ink-2); }
 .ind-pestanas button[aria-selected='true'] { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
@@ -52,7 +52,7 @@
 @keyframes nodo-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .ind-detalle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-.ind-detalle div { border-top: 1px solid #3A3D35; padding-top: 1rem; }
+.ind-detalle div { border-top: 1px solid #2A2D2B; padding-top: 1rem; }
 .ind-detalle dt { font-weight: 700; margin-bottom: 0.4rem; }
 .ind-detalle dd { color: var(--night-ink-2); }
 .ind-dato { margin-top: 2rem; font-family: var(--font-display); font-size: 1.35rem; color: var(--night-ink); }
@@ -74,7 +74,7 @@
 
 .bento-bots { justify-content: flex-start; }
 .bento-bots .bento-visual { flex: 1; display: flex; }
-.mini-chat { background: #EFEAE0; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+.mini-chat { background: var(--chat-fondo); border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; flex: 1; display: flex; flex-direction: column; }
 .mini-chat-cuerpo { flex: 1; justify-content: flex-end; }
 .mini-chat-cabecera {
   display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1rem; background: var(--brand); color: var(--brand-ink);
@@ -86,7 +86,7 @@
 .mini-chat .burbuja { animation: none; font-size: 0.95rem; }
 .mini-chat-botones { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
 .mini-chat-botones span {
-  background: #fff; color: var(--brand); border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--acento); border: 1px solid var(--line); border-radius: 999px;
   padding: 0.35rem 0.8rem; font-size: 0.85rem; font-weight: 700;
 }
 
@@ -95,9 +95,9 @@
 .mini-crm td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
 .mini-crm td + td, .mini-crm th + th { padding-left: 0.75rem; }
 .estado { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; border: 1px solid var(--line); }
-.estado-nuevo { background: rgba(255, 216, 74, 0.5); border-color: transparent; }
+.estado-nuevo { background: var(--grad-suave); border-color: transparent; }
 .estado-contactado { background: #fff; }
-.estado-cerrado { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.estado-cerrado { background: var(--grad); color: var(--ink); border-color: transparent; }
 
 .grafica { position: relative; }
 .grafica-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem; }
@@ -105,7 +105,7 @@
 .grafica-lienzo { position: relative; }
 .grafica-guia { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
 .grafica-base { stroke: var(--ink-2); stroke-width: 1; }
-.grafica-barra { fill: #23804F; transition: opacity 0.15s; }
+.grafica-barra { fill: #1E8F72; transition: opacity 0.15s; }
 .grafica-barra.atenuada { opacity: 0.35; }
 .grafica-marca { cursor: default; outline: none; }
 .grafica-marca:focus-visible .grafica-barra { stroke: var(--ink); stroke-width: 2; }
@@ -140,7 +140,7 @@
 /* --- Proceso y herramientas --- */
 .proceso-pasos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; border-top: 1px solid var(--ink); }
 .proceso-pasos li { padding-top: 1.5rem; position: relative; }
-.proceso-num { display: block; font-family: var(--font-display); font-size: clamp(3rem, 5vw, 4.25rem); line-height: 1; color: var(--brand); margin-bottom: 1rem; }
+.proceso-num { display: block; font-family: var(--font-display); font-size: clamp(3rem, 5vw, 4.25rem); line-height: 1; margin-bottom: 1rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .proceso-pasos h3 { margin-bottom: 0.5rem; }
 .proceso-cobro { margin-top: 2rem; font-weight: 500; }
 .herramientas { margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-top: 2rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0.75rem 2rem; }
@@ -165,10 +165,10 @@
 .telefono.telefono-demo { position: relative; width: 340px; height: 600px; }
 .pruebalo-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.7rem 0.75rem 1.1rem; border-top: 1px solid var(--line); background: var(--paper-3); }
 .pruebalo-chips button {
-  font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--brand); background: #fff;
+  font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--acento); background: #fff;
   border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.8rem; cursor: pointer; text-align: left;
 }
-.pruebalo-chips button:hover:not(:disabled) { border-color: var(--brand); }
+.pruebalo-chips button:hover:not(:disabled) { border-color: var(--acento); }
 .pruebalo-chips button:disabled { opacity: 0.5; cursor: wait; }
 
 /* --- Contacto --- */
