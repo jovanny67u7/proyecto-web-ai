@@ -13,7 +13,7 @@ const REGEX_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REGEX_TELEFONO = /^\+?[0-9]{10,15}$/;
 
 // Devuelve la lista de errores (vacía si todo es válido). nombre/correo vienen
-// del usuario autenticado; teléfono es opcional porque la página no lo envía.
+// del usuario autenticado; el teléfono (WhatsApp) es obligatorio.
 function validarCotizacion({ productoId, modulosSeleccionados, telefono }, usuario) {
   const errores = [];
   if (!Number.isInteger(Number(productoId)) || Number(productoId) <= 0) {
@@ -24,10 +24,10 @@ function validarCotizacion({ productoId, modulosSeleccionados, telefono }, usuar
   } else if (modulosSeleccionados.some((m) => typeof m !== 'string' || !m.trim())) {
     errores.push('Cada módulo debe ser un texto no vacío.');
   }
-  if (telefono !== undefined && telefono !== null && telefono !== '') {
-    if (!REGEX_TELEFONO.test(String(telefono).replace(/[\s()-]/g, ''))) {
-      errores.push('telefono debe tener de 10 a 15 dígitos (puede iniciar con +).');
-    }
+  if (telefono === undefined || telefono === null || String(telefono).trim() === '') {
+    errores.push('El WhatsApp es obligatorio para que te contactemos.');
+  } else if (!REGEX_TELEFONO.test(String(telefono).replace(/[\s()-]/g, ''))) {
+    errores.push('telefono debe tener de 10 a 15 dígitos (puede iniciar con +).');
   }
   if (!usuario?.nombre || String(usuario.nombre).trim().length < 2) {
     errores.push('El nombre del usuario es obligatorio (mínimo 2 caracteres).');
