@@ -132,13 +132,13 @@ export const SERVICIOS = {
       id: 'bots',
       titulo: 'Bots de WhatsApp, Instagram y Messenger',
       texto: 'Contestan lo que siempre te preguntan, agendan y te pasan la conversación cuando hace falta una persona.',
-      enlace: { texto: 'Ver ejemplo en restaurantes', href: '/#industrias' },
+      enlace: { texto: 'Ver ejemplos por industria', href: '/#industrias' },
     },
     {
       id: 'crm',
       titulo: 'CRM y seguimiento',
       texto: 'Cada prospecto en una sola lista, con su estado y de dónde llegó.',
-      enlace: { texto: 'Ver ejemplo en inmobiliarias', href: '/#industrias' },
+      enlace: { texto: 'Ver el flujo de una inmobiliaria', href: '/#industrias' },
     },
     {
       id: 'automatizaciones',
