@@ -106,9 +106,9 @@ export default function Productos() {
         <Link to="/" style={{ color: 'var(--brand-green)', textDecoration: 'none' }}>Inicio</Link> &gt;
         <span style={{ color: 'var(--text)' }}> Productos</span>
       </motion.div>
-      <motion.h2 style={{ fontSize: '2.5rem', marginBottom: '3rem', textAlign: 'center' }} variants={itemVariants}>
+      <motion.h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '3rem', textAlign: 'center' }} variants={itemVariants}>
         Nuestros productos
-      </motion.h2>
+      </motion.h1>
 
       {cargando && <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>Cargando productos...</p>}
       {error && <p style={{ textAlign: 'center', color: '#A3261B' }}>{error}</p>}

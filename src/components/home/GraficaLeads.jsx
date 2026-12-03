@@ -49,9 +49,9 @@ export default function GraficaLeads() {
                   className={`grafica-barra${activa === null || activa === i ? '' : ' atenuada'}`}
                 />
                 {i === SEMANAS.length - 1 && (
-                  <text x={x + ANCHO_BARRA / 2} y={y - 6} textAnchor="middle" className="grafica-valor">{valor}</text>
+                  <text x={x + ANCHO_BARRA / 2} y={y - 6} textAnchor="middle" className="grafica-valor" aria-hidden="true">{valor}</text>
                 )}
-                <text x={i * PASO + PASO / 2} y={ALTO + 16} textAnchor="middle" className="grafica-eje">{i + 1}</text>
+                <text x={i * PASO + PASO / 2} y={ALTO + 16} textAnchor="middle" className="grafica-eje" aria-hidden="true">{i + 1}</text>
               </g>
             );
           })}

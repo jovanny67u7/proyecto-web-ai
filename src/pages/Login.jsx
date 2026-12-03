@@ -82,6 +82,8 @@ export default function Login() {
   return (
     <motion.section style={contenedorStyles} variants={contenedorVariants} initial="oculto" animate="visible">
       <motion.div style={cardStyles} variants={itemVariants}>
+        <h1 style={{ fontSize: '2rem', marginBottom: '0.4rem' }}>Mi cuenta</h1>
+        <p style={{ color: 'var(--ink-2)', fontSize: '0.95rem', marginBottom: '1.5rem' }}>Con tu cuenta puedes pedir cotizaciones desde el catálogo.</p>
         <div style={tabsStyles}>
           <button
             type="button"
