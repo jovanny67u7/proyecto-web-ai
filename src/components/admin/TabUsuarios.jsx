@@ -93,7 +93,7 @@ export default function TabUsuarios() {
                 </td>
                 <td style={tdStyles}>
                   <span style={u.activo ? estadoActivoStyles : estadoInactivoStyles}>
-                    <span style={{ ...puntoEstadoStyles, background: u.activo ? 'var(--brand-green)' : '#ff6b6b' }} />
+                    <span style={{ ...puntoEstadoStyles, background: u.activo ? 'var(--brand-green)' : '#A3261B' }} />
                     {u.activo ? 'Activo' : 'Deshabilitado'}
                   </span>
                 </td>
@@ -126,5 +126,5 @@ const estadoBaseStyles = {
   fontWeight: 600,
 };
 const estadoActivoStyles = { ...estadoBaseStyles, color: 'var(--brand-green)' };
-const estadoInactivoStyles = { ...estadoBaseStyles, color: '#ff6b6b' };
+const estadoInactivoStyles = { ...estadoBaseStyles, color: '#A3261B' };
 const puntoEstadoStyles = { width: '7px', height: '7px', borderRadius: '50%', display: 'inline-block' };

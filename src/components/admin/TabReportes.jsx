@@ -5,7 +5,7 @@ import { cardStyles, errorStyles } from './adminStyles';
 const StatCard = ({ label, value }) => (
   <div style={statCardStyles}>
     <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>{label}</p>
-    <p style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'Poppins, sans-serif' }}>{value}</p>
+    <p style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-text)' }}>{value}</p>
   </div>
 );
 
@@ -59,4 +59,4 @@ export default function TabReportes() {
 const gridStatsStyles = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' };
 const statCardStyles = { background: 'var(--surface)', border: '0.5px solid var(--border)', borderRadius: '1rem', padding: '1.5rem' };
 const barraFondoStyles = { height: '8px', borderRadius: '999px', background: 'var(--surface-2)', overflow: 'hidden' };
-const barraRellenoStyles = { height: '100%', borderRadius: '999px', background: 'linear-gradient(135deg, var(--brand-green), var(--brand-blue))' };
+const barraRellenoStyles = { height: '100%', borderRadius: '999px', background: 'var(--brand)' };

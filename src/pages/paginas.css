@@ -1,0 +1,30 @@
+.pagina-intro h1 { max-width: 16ch; margin: 1rem 0 2rem; }
+.pagina-columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; align-items: start; }
+.pagina-columnas p:not(.lead) { color: var(--ink-2); }
+
+.valores { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; border-top: 1px solid var(--ink); margin-bottom: 2.5rem; }
+.valores li { padding-top: 1.25rem; }
+.valores h3 { margin-bottom: 0.5rem; }
+
+.clientes-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.cliente {
+  background: var(--paper-3); border: 1px solid var(--line); border-radius: var(--radius); min-height: 130px;
+  display: grid; place-items: center; padding: 1.5rem; text-decoration: none; color: var(--ink);
+}
+a.cliente:hover { border-color: var(--ink); }
+.cliente img { max-height: 48px; max-width: 160px; object-fit: contain; filter: grayscale(1); opacity: 0.8; transition: filter 0.25s, opacity 0.25s; }
+.cliente:hover img, .cliente:focus-visible img { filter: none; opacity: 1; }
+.cliente-nombre { font-family: var(--font-display); font-size: 1.35rem; text-align: center; }
+.cliente-esqueleto { position: relative; overflow: hidden; }
+.cliente-esqueleto::after {
+  content: ''; width: 55%; height: 22px; border-radius: 6px; background: var(--paper-2);
+  animation: esqueleto 1.2s ease-in-out infinite alternate;
+}
+@keyframes esqueleto { from { opacity: 0.45; } to { opacity: 1; } }
+
+.pagina-aviso { border-top: 1px solid var(--ink); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+.pagina-aviso p { color: var(--ink-2); font-size: 1.1rem; }
+
+@media (max-width: 760px) {
+  .pagina-columnas, .valores { grid-template-columns: 1fr; }
+}

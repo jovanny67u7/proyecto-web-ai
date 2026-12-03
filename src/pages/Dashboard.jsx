@@ -84,7 +84,7 @@ const rolBadgeStyles = {
   padding: '0.25rem 0.85rem',
   fontSize: '0.7rem',
   fontWeight: 600,
-  fontFamily: "'Poppins', sans-serif",
+  fontFamily: 'var(--font-text)',
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
 };

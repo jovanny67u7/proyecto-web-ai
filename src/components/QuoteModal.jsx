@@ -171,7 +171,7 @@ const telefonoStyles = {
 const errorStyles = {
   background: 'rgba(255,60,60,0.1)',
   border: '0.5px solid rgba(255,60,60,0.3)',
-  color: '#ff6b6b',
+  color: '#A3261B',
   borderRadius: '0.6rem',
   padding: '0.6rem 1rem',
   marginBottom: '1rem',

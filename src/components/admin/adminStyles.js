@@ -35,7 +35,7 @@ export const inputStyles = {
 };
 
 export const primaryBtnStyles = {
-  background: 'linear-gradient(135deg, var(--brand-green), var(--brand-blue))',
+  background: 'var(--brand)',
   border: 'none',
   borderRadius: '999px',
   padding: '0.6rem 1.4rem',
@@ -60,7 +60,7 @@ export const dangerBtnStyles = {
   border: '0.5px solid rgba(255,60,60,0.4)',
   borderRadius: '999px',
   padding: '0.6rem 1.2rem',
-  color: '#ff6b6b',
+  color: '#A3261B',
   fontSize: '0.85rem',
   cursor: 'pointer',
 };
@@ -68,7 +68,7 @@ export const dangerBtnStyles = {
 export const errorStyles = {
   background: 'rgba(255,60,60,0.1)',
   border: '0.5px solid rgba(255,60,60,0.3)',
-  color: '#ff6b6b',
+  color: '#A3261B',
   borderRadius: '0.6rem',
   padding: '0.75rem 1rem',
   fontSize: '0.85rem',
