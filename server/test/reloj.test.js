@@ -182,7 +182,7 @@ test('cotización duplicada: 409 y no se emite un segundo evento', async () => {
   await limpiarPendientes();
   const reloj = await conectarReloj();
   try {
-    const body = { productoId: producto.id, modulosSeleccionados: [MODULOS[3]] };
+    const body = { productoId: producto.id, modulosSeleccionados: [MODULOS[3]], telefono: '4421234567' };
     assert.equal((await post('/api/cotizaciones', body, tokenUsuario)).status, 201);
     const segunda = await post('/api/cotizaciones', body, tokenUsuario);
     assert.equal(segunda.status, 409);
@@ -196,7 +196,7 @@ test('cotización duplicada: 409 y no se emite un segundo evento', async () => {
 
 test('pendientes: lo emitido sin reloj llega al reconectar, una sola vez', async () => {
   await limpiarPendientes();
-  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[4]] }, tokenUsuario);
+  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[4]], telefono: '4421234567' }, tokenUsuario);
   assert.equal(res.status, 201);
   const { id } = await res.json();
   await esperar(500); // deja que se cree la notificación
@@ -286,8 +286,16 @@ test('cerrar sesión invalida el token', async () => {
   assert.equal((await me()).status, 401);
 });
 
+test('cotización sin WhatsApp: 400 y no se guarda', async () => {
+  const antes = await prisma.cotizacion.count();
+  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[0]] }, tokenUsuario);
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error, /WhatsApp es obligatorio/);
+  assert.equal(await prisma.cotizacion.count(), antes);
+});
+
 test('cotización con un módulo que no pertenece al producto: 400', async () => {
-  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[2], 'Módulo inventado'] }, tokenUsuario);
+  const res = await post('/api/cotizaciones', { productoId: producto.id, modulosSeleccionados: [MODULOS[2], 'Módulo inventado'], telefono: '4421234567' }, tokenUsuario);
   assert.equal(res.status, 400);
 });
 

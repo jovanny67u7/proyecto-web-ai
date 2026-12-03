@@ -25,8 +25,12 @@ export default function QuoteModal({ producto, onClose }) {
       return;
     }
     const telefonoLimpio = telefono.replace(/[\s()-]/g, '');
-    if (telefonoLimpio && !/^\+?[0-9]{10,15}$/.test(telefonoLimpio)) {
-      setError('El teléfono debe tener de 10 a 15 dígitos.');
+    if (!telefonoLimpio) {
+      setError('Escribe tu WhatsApp para que te contactemos.');
+      return;
+    }
+    if (!/^\+?[0-9]{10,15}$/.test(telefonoLimpio)) {
+      setError('Tu WhatsApp debe tener de 10 a 15 dígitos.');
       return;
     }
     setError('');
@@ -35,7 +39,7 @@ export default function QuoteModal({ producto, onClose }) {
     try {
       await apiFetch('/api/cotizaciones', {
         method: 'POST',
-        body: { productoId: producto.id, modulosSeleccionados: seleccionados, ...(telefonoLimpio && { telefono: telefonoLimpio }) },
+        body: { productoId: producto.id, modulosSeleccionados: seleccionados, telefono: telefonoLimpio },
       });
 
       const mensaje =
@@ -85,9 +89,11 @@ export default function QuoteModal({ producto, onClose }) {
           </div>
 
           <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
-            Teléfono para que te contactemos (opcional)
+            Tu WhatsApp para contactarte <span aria-hidden="true">*</span>
             <input
               type="tel"
+              required
+              aria-required="true"
               inputMode="tel"
               autoComplete="tel"
               placeholder="442 123 4567"
