@@ -14,6 +14,7 @@ import Clientes from './pages/Clientes';
 import Opiniones from './pages/Opiniones';
 import Terminos from './pages/Terminos';
 import Privacidad from './pages/Privacidad';
+import Styleguide from './pages/Styleguide';
 
 // Autenticación y Autorización (RBAC)
 import Login from './pages/Login';
@@ -173,6 +174,7 @@ function App() {
           <Route path="/terminos" element={<Terminos />} />
           <Route path="/privacidad" element={<Privacidad />} />
           <Route path="/login" element={<Login />} />
+          {import.meta.env.DEV && <Route path="/_styleguide" element={<Styleguide />} />}
           <Route
             path="/dashboard"
             element={
