@@ -18,6 +18,7 @@ const eventos = new EventEmitter();
 const relojes = new Set(); // sockets autenticados y vivos
 
 const conexiones = new Map(); // dispositivoId -> socket activo
+const enProceso = new Set(); // dispositivos con una conexión a medio validar
 
 const hashToken = (token) => crypto.createHash('sha256').update(String(token)).digest('hex');
 
@@ -133,17 +134,25 @@ function adjuntarCanalReloj(server) {
     }
     if (!dispositivo) return rechazar(socket, 401, 'Unauthorized');
 
-    const anterior = conexiones.get(dispositivo.id);
-    if (anterior && await sigueVivo(anterior)) {
-      console.warn(`[reloj] segunda conexión rechazada para el dispositivo ${dispositivo.id}`);
-      return rechazar(socket, 409, 'Conflict');
-    }
-    if (anterior) anterior.terminate();
+    // Se reserva el dispositivo de inmediato: dos intentos simultáneos con el
+    // mismo token no pueden pasar los dos mientras se revisa la conexión anterior.
+    if (enProceso.has(dispositivo.id)) return rechazar(socket, 409, 'Conflict');
+    enProceso.add(dispositivo.id);
+    try {
+      const anterior = conexiones.get(dispositivo.id);
+      if (anterior && await sigueVivo(anterior)) {
+        console.warn(`[reloj] segunda conexión rechazada para el dispositivo ${dispositivo.id}`);
+        return rechazar(socket, 409, 'Conflict');
+      }
+      if (anterior) anterior.terminate();
 
-    wss.handleUpgrade(req, socket, head, (ws) => {
-      ws.dispositivo = dispositivo;
-      wss.emit('connection', ws, req);
-    });
+      wss.handleUpgrade(req, socket, head, (ws) => {
+        ws.dispositivo = dispositivo;
+        wss.emit('connection', ws, req);
+      });
+    } finally {
+      enProceso.delete(dispositivo.id);
+    }
   });
 
   wss.on('connection', (ws) => {

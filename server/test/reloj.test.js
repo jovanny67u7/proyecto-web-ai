@@ -318,3 +318,14 @@ test('contacto: se guarda la hora y el canal solo desde el reloj que confirmó e
     await cerrar(reloj);
   }
 });
+
+test('dos conexiones simultáneas con el mismo token: solo una entra', async () => {
+  const intentos = await Promise.allSettled([conectarReloj(), conectarReloj()]);
+  const abiertas = intentos.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+  try {
+    assert.equal(abiertas.length, 1);
+    assert.match(String(intentos.find((r) => r.status === 'rejected').reason), /409/);
+  } finally {
+    await Promise.all(abiertas.map(cerrar));
+  }
+});
