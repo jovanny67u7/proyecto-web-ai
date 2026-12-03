@@ -58,6 +58,12 @@ object Avisos {
 
     fun mostrarLead(context: Context, lead: Lead) {
         val toque = abrirApp(context, lead.notificacionId)
+        // Con el reloj bloqueado solo se ve esta versión, sin datos del cliente.
+        val publica = NotificationCompat.Builder(context, CANAL_LEADS)
+            .setSmallIcon(R.drawable.ic_notificacion)
+            .setContentTitle(lead.etiqueta)
+            .setContentText("Desbloquea el reloj para ver los datos")
+            .build()
         val notificacion = NotificationCompat.Builder(context, CANAL_LEADS)
             .setSmallIcon(R.drawable.ic_notificacion)
             .setContentTitle("${lead.etiqueta}: ${lead.nombre}")
@@ -65,6 +71,8 @@ object Avisos {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setAutoCancel(true)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(publica)
             .setContentIntent(toque)
             .setFullScreenIntent(toque, true) // en Wear abre la tarjeta sobre la esfera
             .build()

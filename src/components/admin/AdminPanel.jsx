@@ -40,5 +40,5 @@ export default function AdminPanel({ rol }) {
 }
 
 const tabsBarStyles = { display: 'flex', flexWrap: 'wrap', gap: '0.5rem', borderBottom: '0.5px solid var(--border)', paddingBottom: '1rem' };
-const tabStyles = { background: 'transparent', border: '0.5px solid var(--border)', borderRadius: '999px', padding: '0.5rem 1.1rem', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.8rem', fontFamily: "'Poppins', sans-serif" };
-const tabActivoStyles = { ...tabStyles, background: 'linear-gradient(135deg, var(--brand-green), var(--brand-blue))', color: '#fff', border: 'none' };
+const tabStyles = { background: 'transparent', border: '0.5px solid var(--border)', borderRadius: '999px', padding: '0.5rem 1.1rem', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'var(--font-text)' };
+const tabActivoStyles = { ...tabStyles, background: 'var(--brand)', color: '#fff', border: 'none' };

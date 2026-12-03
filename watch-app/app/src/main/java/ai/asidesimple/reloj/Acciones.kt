@@ -12,7 +12,7 @@ import androidx.wear.remote.interactions.RemoteActivityHelper
 object Acciones {
     fun llamar(context: Context, lead: Lead) {
         val telefono = lead.telefono ?: return avisar(context, "Este lead no tiene teléfono")
-        Log.i(ClienteReloj.TAG, "Acción Llamar: ACTION_DIAL tel:$telefono")
+        Log.i(ClienteReloj.TAG, "Acción Llamar")
         val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$telefono"))
         if (!abrirLocal(context, intent)) avisar(context, "Marcar $telefono\n(sin marcador en este reloj)")
     }
@@ -26,7 +26,7 @@ object Acciones {
         val telefono = lead.telefono ?: return avisar(context, "Este lead no tiene teléfono")
         val mensaje = "Hola ${lead.nombre}, te escribo de AsíDeSimple AI por tu solicitud de ${lead.servicio}."
         val uri = Uri.parse("https://wa.me/${telefono.trimStart('+')}?text=${Uri.encode(mensaje)}")
-        Log.i(ClienteReloj.TAG, "Acción WhatsApp: $uri")
+        Log.i(ClienteReloj.TAG, "Acción WhatsApp")
 
         val intent = Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)
         if (hayAppLocal(context, intent) && abrirLocal(context, intent)) return
@@ -54,7 +54,7 @@ object Acciones {
         context.startActivity(Intent(intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         true
     } catch (e: Exception) { // ActivityNotFoundException, SecurityException
-        Log.w(ClienteReloj.TAG, "No se pudo abrir ${intent.data}: ${e.javaClass.simpleName}")
+        Log.w(ClienteReloj.TAG, "No se pudo abrir ${intent.action}: ${e.javaClass.simpleName}")
         false
     }
 

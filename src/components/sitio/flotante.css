@@ -1,0 +1,21 @@
+.flotante { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 900; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
+.flotante-boton {
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--brand-hover);
+  background: var(--brand); color: var(--brand-ink); cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 18px -10px rgba(10, 10, 10, 0.55);
+}
+.flotante-boton:hover { background: var(--brand-hover); }
+.flotante-x { font-size: 1.6rem; line-height: 1; }
+.flotante-menu {
+  background: var(--paper-3); border: 1px solid var(--ink); border-radius: var(--radius);
+  overflow: hidden; width: 250px; box-shadow: 0 16px 30px -18px rgba(10, 10, 10, 0.5);
+}
+.flotante-menu a, .flotante-menu button {
+  display: flex; flex-direction: column; gap: 0.1rem; width: 100%; text-align: left;
+  padding: 0.85rem 1rem; background: none; border: 0; cursor: pointer; text-decoration: none;
+  color: var(--ink); font-family: inherit; font-size: 0.95rem;
+}
+.flotante-menu a + button { border-top: 1px solid var(--line); }
+.flotante-menu a:hover, .flotante-menu button:hover { background: var(--paper-2); }
+.flotante-menu span { color: var(--ink-2); font-size: 0.82rem; }

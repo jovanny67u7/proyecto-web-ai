@@ -1,5 +1,6 @@
 package ai.asidesimple.reloj
 
+import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
 
@@ -12,6 +13,8 @@ data class Lead(
     val servicio: String,
     val telefono: String?,
     val hora: Instant,
+    val correo: String? = null,
+    val modulos: List<String> = emptyList(),
 ) {
     val etiqueta: String
         get() = if (tipo == TIPO_COMPRA) "Nueva compra" else "Nueva cotización"
@@ -22,7 +25,9 @@ data class Lead(
             .put("notificacionId", notificacionId)
             .put("leadId", leadId ?: JSONObject.NULL)
             .put("nombre", nombre)
+            .put("correo", correo ?: JSONObject.NULL)
             .put("servicio", servicio)
+            .put("modulos", JSONArray(modulos))
             .put("telefono", telefono ?: JSONObject.NULL)
             .put("hora", hora.toString()))
 
@@ -36,6 +41,7 @@ data class Lead(
             val tipo = raiz.getString("tipo")
             if (tipo != TIPO_COTIZACION && tipo != TIPO_COMPRA) return null
             val p = raiz.getJSONObject("payload")
+            val modulos = p.optJSONArray("modulos")
             Lead(
                 notificacionId = p.getInt("notificacionId"),
                 tipo = tipo,
@@ -44,6 +50,9 @@ data class Lead(
                 servicio = p.optString("servicio").ifBlank { "Sin servicio" },
                 telefono = if (p.isNull("telefono")) null else p.optString("telefono").ifBlank { null },
                 hora = runCatching { Instant.parse(p.getString("hora")) }.getOrDefault(Instant.now()),
+                correo = if (p.isNull("correo")) null else p.optString("correo").ifBlank { null },
+                modulos = if (modulos == null) emptyList()
+                else (0 until modulos.length()).mapNotNull { modulos.optString(it).ifBlank { null } },
             )
         }.getOrNull()
     }

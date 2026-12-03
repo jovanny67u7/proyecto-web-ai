@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { API_URL } from '../utils/authApi';
 import { contenedorVariants, itemVariants } from '../utils/motionVariants';
 import QuoteModal from '../components/QuoteModal';
+import useMeta from '../utils/useMeta';
 
 const ProductCard = ({ producto, onCotizar }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -66,6 +67,7 @@ const ProductCard = ({ producto, onCotizar }) => {
 };
 
 export default function Productos() {
+  useMeta('Catálogo y cotizaciones', 'Elige el producto y los módulos que necesitas y pide tu cotización.');
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
@@ -104,12 +106,12 @@ export default function Productos() {
         <Link to="/" style={{ color: 'var(--brand-green)', textDecoration: 'none' }}>Inicio</Link> &gt;
         <span style={{ color: 'var(--text)' }}> Productos</span>
       </motion.div>
-      <motion.h2 style={{ fontSize: '2.5rem', marginBottom: '3rem', textAlign: 'center' }} variants={itemVariants}>
+      <motion.h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', marginBottom: '3rem', textAlign: 'center' }} variants={itemVariants}>
         Nuestros productos
-      </motion.h2>
+      </motion.h1>
 
       {cargando && <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>Cargando productos...</p>}
-      {error && <p style={{ textAlign: 'center', color: '#ff6b6b' }}>{error}</p>}
+      {error && <p style={{ textAlign: 'center', color: '#A3261B' }}>{error}</p>}
       {!cargando && !error && productos.length === 0 && (
         <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>Aún no hay productos publicados.</p>
       )}
@@ -128,7 +130,7 @@ export default function Productos() {
 }
 
 const gridStyle = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' };
-const productCardStyle = { background: 'rgba(255,255,255,0.03)', border: '0.5px solid var(--border)', borderRadius: '1.8rem', padding: '0.18rem', transition: 'all 0.3s ease' };
+const productCardStyle = { background: 'var(--paper-3)', border: '0.5px solid var(--border)', borderRadius: '1.8rem', padding: '0.18rem', transition: 'all 0.3s ease' };
 const cardInnerStyle = { background: 'var(--surface-2)', borderRadius: 'calc(1.8rem - 3px)', padding: '2rem', height: '100%' };
 const badgeStyle = { display: 'inline-block', background: 'rgba(132, 189, 0, 0.15)', color: 'var(--brand-green)', border: '0.5px solid rgba(132, 189, 0, 0.3)', borderRadius: '999px', padding: '0.25rem 0.75rem', fontSize: '0.65rem', fontWeight: 600, textTransform: 'uppercase', marginBottom: '1.5rem' };
 const iconWrapStyle = {
@@ -140,7 +142,7 @@ const iconWrapStyle = {
   justifyContent: 'center',
   fontSize: '1.3rem',
   fontWeight: 700,
-  fontFamily: "'Poppins', sans-serif",
+  fontFamily: 'var(--font-text)',
   color: 'var(--brand-green)',
   marginBottom: '1.25rem',
   background: 'rgba(132, 189, 0, 0.1)',
@@ -158,5 +160,5 @@ const tooltipStyle = {
   boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
   zIndex: 10,
 };
-const tooltipTituloStyle = { color: 'var(--brand-green)', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: "'Poppins', sans-serif" };
+const tooltipTituloStyle = { color: 'var(--brand-green)', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontFamily: 'var(--font-text)' };
 const tooltipListaStyle = { margin: '0.5rem 0 0', paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.6 };

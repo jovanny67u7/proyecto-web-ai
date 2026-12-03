@@ -54,6 +54,17 @@ router.post('/', verificarToken, async (req, res) => {
       return res.status(400).json({ error: 'El producto no existe.', errores: ['El producto no existe.'] });
     }
 
+    let catalogo = [];
+    try {
+      const valor = Array.isArray(producto.caracteristicas) ? producto.caracteristicas : JSON.parse(producto.caracteristicas);
+      if (Array.isArray(valor)) catalogo = valor;
+    } catch { /* producto sin módulos válidos */ }
+    const ajenos = modulosSeleccionados.filter((m) => !catalogo.includes(m));
+    if (ajenos.length) {
+      const error = 'Hay módulos que no pertenecen a este producto.';
+      return res.status(400).json({ error, errores: [error] });
+    }
+
     const modulosJson = JSON.stringify(modulosSeleccionados);
     const duplicada = await prisma.cotizacion.findFirst({
       where: {
@@ -88,7 +99,9 @@ router.post('/', verificarToken, async (req, res) => {
       origen: 'cotizacion',
       cotizacionId: cotizacion.id,
       nombre: req.usuario.nombre,
+      correo: req.usuario.email,
       servicio: producto.nombre,
+      modulos: modulosSeleccionados,
       telefono: telefonoLimpio,
       hora: cotizacion.fecha.toISOString(),
     });

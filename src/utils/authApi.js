@@ -39,3 +39,19 @@ export function obtenerUsuario() {
     return null;
   }
 }
+// Revoca el token en el servidor; la sesión local se borra aunque la llamada falle.
+export async function cerrarSesion() {
+  const token = localStorage.getItem('token');
+  limpiarSesion();
+  if (!token) return;
+  try {
+    await fetch(`${API_URL}/api/auth/logout`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+  } catch {
+    // sin conexión: el token vence solo
+  }
+}
+
+// Solo rutas internas, para no redirigir fuera del sitio.
+export function rutaDeRegreso(valor) {
+  return valor && valor.startsWith('/') && !valor.startsWith('//') ? valor : '/dashboard';
+}

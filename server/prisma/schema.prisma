@@ -118,7 +118,31 @@ model Notificacion {
   payload      Json
   emitidaEn    DateTime    @default(now())
   entregadaEn  DateTime?   // se llena al recibir el ack del reloj
+  dispositivoId Int?       // reloj que confirmó la entrega
+  contactadoEn DateTime?   // el vendedor pulsó Llamar o WhatsApp en el reloj
+  canalContacto String?    // "LLAMADA" | "WHATSAPP"
 
   @@index([entregadaEn])
   @@map("notificaciones")
+}
+
+// Cada reloj tiene su propio token; solo se guarda su hash y se puede revocar.
+model Dispositivo {
+  id              Int       @id @default(autoincrement())
+  nombre          String
+  tokenHash       String    @unique
+  activo          Boolean   @default(true)
+  creadoEn        DateTime  @default(now())
+  ultimaConexion  DateTime?
+
+  @@map("dispositivos")
+}
+
+// Sesiones cerradas antes de vencer: el jti del JWT queda bloqueado hasta su expiración.
+model TokenRevocado {
+  jti      String   @id
+  expiraEn DateTime
+
+  @@index([expiraEn])
+  @@map("tokens_revocados")
 }

@@ -1,233 +1,221 @@
-/* Importación de las tipografías exigidas por la marca */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&family=Roboto:wght@400;500&display=swap');
+/* Tipografías de la marca, autohospedadas. Las principales viven en /public/fonts
+   y se precargan en index.html; las demás vienen de @fontsource. */
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/roboto/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+@font-face {
+  font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Roboto'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('/fonts/roboto-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Roboto'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('/fonts/roboto-latin-500-normal.woff2') format('woff2');
+}
+/* Respaldo con métricas parecidas para que el cambio de fuente no mueva el diseño. */
+@font-face {
+  font-family: 'Poppins Respaldo'; src: local('Arial');
+  size-adjust: 112%; ascent-override: 93%; descent-override: 31%; line-gap-override: 9%;
+}
+@font-face {
+  font-family: 'Roboto Respaldo'; src: local('Arial');
+  size-adjust: 99%; ascent-override: 94%; descent-override: 25%; line-gap-override: 0%;
+}
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* Colorimetría Institucional Oficial */
-  --brand-green: #84BD00; 
-  --brand-dark: #231F20; 
-  --brand-purple: #542083; 
-  
-  /* Colores secundarios y fondos */
-  --brand-blue: #29bdef;
-  --brand-yellow: #ffd000;
-  --bg: #050505;
-  --surface: #0d0d0d;
-  --surface-2: #141414;
-  --border: rgba(255,255,255,0.06);
-  --text: #f0f0f0;
-  --text-muted: rgba(240,240,240,0.45);
+  /* Colores del logo: negro, blanco y el degradado del "AI". */
+  --verde: #4AAF49;
+  --turquesa: #3AB596;
+  --azul: #2DBBEA;
+  --grad: linear-gradient(120deg, var(--verde) 0%, var(--turquesa) 55%, var(--azul) 100%);
+  --grad-suave: linear-gradient(120deg, rgba(74, 175, 73, 0.32) 0%, rgba(58, 181, 150, 0.32) 55%, rgba(45, 187, 234, 0.32) 100%);
+
+  --paper: #FFFFFF;
+  --paper-2: #F3F5F4;
+  --paper-3: #FAFBFA;
+  --ink: #0A0A0A;
+  --ink-2: #4F5552;
+  --line: #E1E4E2;
+  --brand: #0A0A0A;
+  --brand-hover: #2B2E2C;
+  --brand-ink: #FFFFFF;
+  --highlight: var(--turquesa);
+  --acento: #157A62; /* turquesa oscuro: texto e íconos chicos sobre blanco (5.3:1) */
+  --night: #000000;
+  --night-2: #141615;
+  --night-ink: #F4F5F4;
+  --night-ink-2: #A4AAA7;
+  --whatsapp: #DCF8C6;
+  --chat-fondo: #EFF2F0;
+  --radius: 16px;
+  --radius-s: 10px;
+
+  --font-display: 'Poppins', 'Poppins Respaldo', system-ui, sans-serif;
+  --font-text: 'Roboto', 'Roboto Respaldo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section: clamp(4.5rem, 10vw, 8rem);
+
+  /* Nombres heredados: el panel, el login y el catálogo los siguen usando. */
+  --brand-green: var(--brand);
+  --brand-blue: var(--brand);
+  --brand-dark: var(--paper-2);
+  --brand-purple: var(--brand);
+  --brand-yellow: var(--turquesa);
+  --bg: var(--paper);
+  --surface: var(--paper-3);
+  --surface-2: #FFFFFF;
+  --border: var(--line);
+  --text: var(--ink);
+  --text-muted: var(--ink-2);
 }
 
-html { scroll-behavior: smooth; }
-
-/* Oculta el cursor nativo del sistema mientras el CustomCursor está activo,
-   evitando que se vean los dos cursores superpuestos (ver CustomCursor.jsx). */
-body.custom-cursor-activo,
-body.custom-cursor-activo * {
-  cursor: none !important;
-}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
-  font-family: 'Roboto', sans-serif; /* Tipografía para legibilidad de textos largos[cite: 1] */
-  background: var(--bg);
-  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Tipografía corporativa para encabezados[cite: 1] */
-h1, h2, h3, h4, h5, h6, .nav-logo { 
-  font-family: 'Poppins', sans-serif; 
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
 
-/* --- SCROLLBAR --- */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--brand-green); border-radius: 2px; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.8rem); letter-spacing: -0.035em; line-height: 1.04; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 3.1rem); letter-spacing: -0.03em; }
+h3 { font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.25; letter-spacing: -0.015em; }
+h4 { font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.01em; }
 
-/* --- NOISE OVERLAY --- */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 9999;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+p { max-width: 68ch; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+::selection { background: rgba(58, 181, 150, 0.35); color: var(--ink); }
+
+/* --- ARMAZÓN --- */
+.principal { padding-top: 72px; min-height: 70vh; }
+.cargando-pagina { min-height: 70vh; }
+.saltar-contenido {
+  position: absolute; left: 1rem; top: -4rem; z-index: 2000;
+  background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; border-radius: var(--radius-s);
+}
+.saltar-contenido:focus { top: 1rem; }
+
+/* --- CONTENEDOR Y SECCIONES --- */
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.seccion { padding: var(--section) 0; }
+.seccion-alterna { background: var(--paper-2); }
+.seccion-noche { background: var(--night); color: var(--night-ink); }
+.seccion-noche h2, .seccion-noche h3 { color: var(--night-ink); }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--ink-2); line-height: 1.55; max-width: 52ch; }
+.texto-2 { color: var(--ink-2); }
+.seccion-noche .texto-2, .seccion-noche .lead { color: var(--night-ink-2); }
+
+/* Datos de verdad: nodos, celdas, notas al margen. */
+.mono { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0; }
+
+.nota-margen {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.nota-margen svg { flex: none; }
+
+/* Marcatextos: una franja con el degradado del logo se "pasa" cuando entra en pantalla. */
+.marca {
+  background-image: var(--grad-suave);
+  background-position: 0 88%;
+  background-size: 0% 0.45em;
+  background-repeat: no-repeat;
+  transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
+  padding: 0 0.06em;
+  margin: 0 -0.03em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.marca.marcada { background-size: 100% 0.45em; }
+
+/* "AI" con el degradado del logo: solo en la marca y en números grandes. */
+.degradado {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--turquesa);
 }
 
-/* --- CLASES DE UTILIDAD BASE (Extraídas de tu diseño)[cite: 2] --- */
-.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-blue) 60%, #fff 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
-
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: rgba(132, 189, 0, 0.1);
-  border: 0.5px solid rgba(132, 189, 0, 0.3);
-  border-radius: 999px; padding: 0.3rem 0.9rem;
-  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em;
-  text-transform: uppercase; color: var(--brand-green);
-  margin-bottom: 2rem;
-}
-
-.eyebrow-dot { 
-  width: 6px; height: 6px; border-radius: 50%; 
-  background: var(--brand-green); animation: pulse 2s infinite; 
-}
-
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.4);} }
-
+/* --- BOTONES Y ENLACES --- */
 .btn-primary {
-  display: inline-flex; align-items: center; gap: 0.75rem;
-  background: linear-gradient(135deg, var(--brand-green), var(--brand-blue));
-  border: none; border-radius: 999px; padding: 0.9rem 1.8rem;
-  color: #fff; font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 0.9rem;
-  cursor: pointer; text-decoration: none;
-  transition: transform 0.3s cubic-bezier(0.32,0.72,0,1), box-shadow 0.3s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  background: var(--brand); color: var(--brand-ink);
+  border: 1px solid var(--brand); border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.2; letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
-.btn-primary:hover { transform: scale(1.04); box-shadow: 0 0 30px rgba(41,189,239,0.25); }
+.btn-primary:hover { background: var(--brand-hover); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .btn-secondary {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: transparent; border: 0.5px solid var(--border);
-  border-radius: 999px; padding: 0.9rem 1.8rem;
-  color: var(--text-muted); font-family: 'Poppins',sans-serif; font-weight: 500; font-size: 0.9rem;
-  cursor: pointer; text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.2; letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s ease;
 }
+.btn-secondary:hover { background: var(--paper-2); }
 
-.btn-secondary:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
-
-/* --- FAQ ACCORDION (Nosotros) --- */
-.faq-pregunta:hover { color: var(--brand-green); }
-
-/* --- BOTÓN FLOTANTE DE WHATSAPP --- */
-.boton-whatsapp:hover { transform: scale(1.08); }
-
-/* --- SECCIÓN DE SERVICIOS (Home) --- */
-.servicios-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-top: 3rem;
-  text-align: left;
+.enlace {
+  color: var(--ink); font-weight: 700; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s;
 }
+.enlace:hover { text-decoration-color: var(--brand); text-decoration-thickness: 2px; }
 
-/* Tarjeta con borde que se ilumina siguiendo el cursor (--mx/--my los fija
-   el onMouseMove en TarjetaServicio, en Home.jsx). Truco de "mask-composite:
-   exclude" para que el brillo quede confinado al grosor del borde. */
-.glow-card {
-  position: relative;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 1.5rem;
-  padding: 2.5rem 2rem;
-  isolation: isolate;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.glow-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(132, 189, 0, 0.9), transparent 60%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.glow-card:hover {
-  border-color: rgba(132, 189, 0, 0.3);
-  transform: translateY(-8px);
-  box-shadow: 0 20px 45px rgba(132, 189, 0, 0.25);
-}
-.glow-card:hover::before { opacity: 1; }
-
-/* Padding interno del chat demo del Home: generoso en desktop, se reduce a
-   algo equivalente a px-4 en pantallas chicas para que no se sienta apretado. */
-@media (max-width: 480px) {
-  .demo-chat-padded { padding: 1rem !important; }
-  .banner-estacional { padding: 0.75rem 2.5rem !important; }
-}
-
-/* --- SECCIÓN DE CONTACTO (Home) --- */
-.contacto-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
-  margin-top: 3rem;
-  text-align: left;
-}
+/* --- COMPATIBILIDAD: clases viejas que todavía usan otras páginas --- */
+.gradient-text { color: inherit; }
+.eyebrow { display: block; font-size: 0.9rem; color: var(--ink-2); margin-bottom: 1rem; }
+.eyebrow-dot { display: none; }
 
 /* --- FILAS DE LISTADOS EN EL PANEL DE ADMINISTRACIÓN --- */
-.admin-fila {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.admin-fila-info {
-  flex: 1 1 200px;
-  min-width: 0;
-}
-.admin-fila-acciones {
-  display: flex;
-  gap: 0.5rem;
-  flex-shrink: 0;
-  margin-left: auto;
-}
+.admin-fila { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.admin-fila-info { flex: 1 1 200px; min-width: 0; }
+.admin-fila-acciones { display: flex; gap: 0.5rem; flex-shrink: 0; margin-left: auto; }
 
 @media (max-width: 480px) {
-  .admin-fila-acciones {
-    width: 100%;
-    margin-left: 0;
-    justify-content: flex-end;
-  }
+  .admin-fila-acciones { width: 100%; margin-left: 0; justify-content: flex-end; }
 }
 
 @media (max-width: 768px) {
+  .desktop-only { display: none !important; }
+}
 
-  .desktop-only {
-    display: none !important;
-  }
-
-  .mobile-menu-btn {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-  }
-
-
-  #navbar {
-    padding: 0.5rem 1rem !important;
-    justify-content: space-between !important;
-    gap: 0.5rem !important;
-  }
-
-
-  footer .container {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-  }
-
-  .contacto-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .servicios-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .marca { background-size: 100% 0.45em; }
 }

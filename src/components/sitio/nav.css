@@ -1,0 +1,106 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.nav [hidden] { display: none !important; }
+.nav-borde { border-bottom-color: var(--line); }
+.nav-fila { display: flex; align-items: center; gap: 1.5rem; height: 72px; }
+
+.nav-logo { color: var(--ink); text-decoration: none; line-height: 1; flex-shrink: 0; }
+.logo { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; letter-spacing: -0.03em; white-space: nowrap; }
+.logo-ai { margin-left: 0.04em; font-weight: 700; }
+
+.nav-enlaces { display: flex; align-items: center; gap: 0.25rem; margin: 0 auto; }
+.nav-enlace {
+  display: inline-flex; align-items: center; gap: 0.35rem; position: relative;
+  padding: 0.5rem 0.7rem; border: 0; background: none; cursor: pointer;
+  color: var(--ink); font-family: inherit; font-size: 0.95rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.nav-enlace:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.nav-enlace.activo::after {
+  content: ''; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0; height: 3px; border-radius: 2px; background: var(--grad);
+}
+.nav-flecha { transition: transform 0.2s; }
+.nav-enlace[aria-expanded='true'] .nav-flecha { transform: rotate(180deg); }
+
+/* Mega menú de Servicios: ocupa todo el ancho bajo el nav */
+.mega {
+  position: absolute; top: 72px; left: 0; right: 0;
+  background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+.mega-fila { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+.mega-columnas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.mega-item {
+  display: flex; flex-direction: column; gap: 0.4rem; height: 100%;
+  padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--ink); text-decoration: none; transition: border-color 0.15s, background 0.15s;
+}
+.mega-item:hover, .mega-item:focus-visible { border-color: var(--ink); background: var(--paper-3); }
+.mega-titulo { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+.mega-texto { color: var(--ink-2); font-size: 0.95rem; flex: 1; }
+.mega-ir { color: var(--acento); font-size: 0.9rem; font-weight: 500; }
+.mega-extra { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; }
+
+.nav-acciones { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.nav-solo-escritorio { display: flex; align-items: center; gap: 0.25rem; }
+.nav-registro { border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.9rem; }
+.nav-registro:hover { border-color: var(--ink); text-decoration: none; }
+.nav-cta { padding: 0.65rem 1.15rem; font-size: 0.95rem; white-space: nowrap; }
+
+/* Menú de la cuenta */
+.nav-cuenta-caja { position: relative; }
+.nav-cuenta-menu {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); min-width: 230px; list-style: none;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1); padding: 0.4rem;
+}
+.nav-cuenta-menu a, .nav-cuenta-menu button {
+  display: block; width: 100%; text-align: left; padding: 0.65rem 0.8rem; border-radius: 8px;
+  border: 0; background: none; color: var(--ink); font: inherit; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+}
+.nav-cuenta-menu a:hover, .nav-cuenta-menu button:hover { background: var(--paper-2); }
+.nav-cuenta-menu li:last-child { border-top: 1px solid var(--line); margin-top: 0.3rem; padding-top: 0.3rem; }
+
+.nav-menu-btn {
+  display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.nav-menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--ink); transition: transform 0.2s; }
+.nav-menu-btn[aria-expanded='true'] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.nav-menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+
+/* Menú móvil a pantalla completa */
+.nav-movil {
+  position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: var(--paper);
+  padding: 1rem var(--gutter) 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  overflow-y: auto;
+}
+.nav-movil nav { display: flex; flex-direction: column; }
+.nav-movil-item {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; color: var(--ink); text-decoration: none;
+  padding: 0.75rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left;
+}
+.nav-movil-item.activo { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; text-decoration-color: var(--turquesa); }
+.nav-movil-acordeon .nav-flecha { width: 16px; height: 16px; }
+.nav-movil-acordeon[aria-expanded='true'] .nav-flecha { transform: rotate(180deg); }
+.nav-movil-sub { list-style: none; padding: 0.5rem 0 0.75rem 1rem; border-bottom: 1px solid var(--line); }
+.nav-movil-sub a { display: block; padding: 0.55rem 0; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.nav-movil-pie { display: flex; flex-direction: column; gap: 1rem; }
+.nav-movil-pie .btn-primary { width: 100%; }
+.nav-movil-cuenta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: center; }
+.nav-movil-cuenta p, .nav-movil-cuenta .enlace { grid-column: 1 / -1; }
+.nav-movil-cuenta .btn-secondary { justify-content: center; text-align: center; }
+
+@media (max-width: 1180px) {
+  .nav-enlaces, .nav-solo-escritorio { display: none; }
+  .nav-menu-btn { display: inline-flex; }
+  .nav-acciones { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .nav-cta { display: none; }
+  .nav-movil-item { font-size: 1.4rem; }
+}

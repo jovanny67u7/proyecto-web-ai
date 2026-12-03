@@ -1,0 +1,152 @@
+{"escenario":"wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":99,"notificacionId":102,"inicio":"2026-11-30T18:18:21.299Z","httpMs":53,"emisionMs":55,"ackMs":212}
+{"escenario":"wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":100,"notificacionId":103,"inicio":"2026-11-30T18:18:24.058Z","httpMs":15,"emisionMs":17,"ackMs":110}
+{"escenario":"wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":101,"notificacionId":104,"inicio":"2026-11-30T18:18:26.707Z","httpMs":18,"emisionMs":19,"ackMs":85}
+{"escenario":"wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":102,"notificacionId":105,"inicio":"2026-11-30T18:18:29.353Z","httpMs":14,"emisionMs":14,"ackMs":109}
+{"escenario":"wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":103,"notificacionId":106,"inicio":"2026-11-30T18:18:31.996Z","httpMs":14,"emisionMs":16,"ackMs":155}
+{"escenario":"wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":104,"notificacionId":107,"inicio":"2026-11-30T18:18:34.711Z","httpMs":53,"emisionMs":54,"ackMs":264}
+{"escenario":"wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":105,"notificacionId":108,"inicio":"2026-11-30T18:18:37.926Z","httpMs":219,"emisionMs":220,"ackMs":498}
+{"escenario":"wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":106,"notificacionId":109,"inicio":"2026-11-30T18:18:41.026Z","httpMs":187,"emisionMs":188,"ackMs":778}
+{"escenario":"wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":107,"notificacionId":110,"inicio":"2026-11-30T18:18:44.405Z","httpMs":18,"emisionMs":19,"ackMs":78}
+{"escenario":"wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":108,"notificacionId":111,"inicio":"2026-11-30T18:18:47.055Z","httpMs":13,"emisionMs":14,"ackMs":63}
+{"escenario":"lte","estado":201,"servicio":"Automatizaciones","cotizacionId":109,"notificacionId":112,"inicio":"2026-11-30T18:18:54.487Z","httpMs":14,"emisionMs":16,"ackMs":141}
+{"escenario":"lte","estado":201,"servicio":"CRM Inteligente","cotizacionId":110,"notificacionId":113,"inicio":"2026-11-30T18:18:57.208Z","httpMs":9,"emisionMs":11,"ackMs":108}
+{"escenario":"lte","estado":201,"servicio":"Chatbot IA","cotizacionId":111,"notificacionId":114,"inicio":"2026-11-30T18:18:59.852Z","httpMs":9,"emisionMs":10,"ackMs":109}
+{"escenario":"lte","estado":201,"servicio":"Automatizaciones","cotizacionId":112,"notificacionId":115,"inicio":"2026-11-30T18:19:02.494Z","httpMs":12,"emisionMs":13,"ackMs":110}
+{"escenario":"lte","estado":201,"servicio":"CRM Inteligente","cotizacionId":113,"notificacionId":116,"inicio":"2026-11-30T18:19:05.145Z","httpMs":11,"emisionMs":12,"ackMs":125}
+{"escenario":"lte","estado":201,"servicio":"Chatbot IA","cotizacionId":114,"notificacionId":117,"inicio":"2026-11-30T18:19:07.793Z","httpMs":18,"emisionMs":18,"ackMs":140}
+{"escenario":"lte","estado":201,"servicio":"Automatizaciones","cotizacionId":115,"notificacionId":118,"inicio":"2026-11-30T18:19:10.510Z","httpMs":101,"emisionMs":103,"ackMs":313}
+{"escenario":"lte","estado":201,"servicio":"CRM Inteligente","cotizacionId":116,"notificacionId":119,"inicio":"2026-11-30T18:19:13.433Z","httpMs":97,"emisionMs":97,"ackMs":325}
+{"escenario":"lte","estado":201,"servicio":"Chatbot IA","cotizacionId":117,"notificacionId":120,"inicio":"2026-11-30T18:19:16.346Z","httpMs":82,"emisionMs":84,"ackMs":840}
+{"escenario":"lte","estado":201,"servicio":"Automatizaciones","cotizacionId":118,"notificacionId":121,"inicio":"2026-11-30T18:19:19.814Z","httpMs":88,"emisionMs":89,"ackMs":370}
+{"escenario":"3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":119,"notificacionId":122,"inicio":"2026-11-30T18:19:29.623Z","httpMs":16,"emisionMs":18,"ackMs":306}
+{"escenario":"3g","estado":201,"servicio":"Chatbot IA","cotizacionId":120,"notificacionId":123,"inicio":"2026-11-30T18:19:32.540Z","httpMs":117,"emisionMs":119,"ackMs":514}
+{"escenario":"3g","estado":201,"servicio":"Automatizaciones","cotizacionId":121,"notificacionId":124,"inicio":"2026-11-30T18:19:35.713Z","httpMs":28,"emisionMs":29,"ackMs":358}
+{"escenario":"3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":122,"notificacionId":125,"inicio":"2026-11-30T18:19:38.626Z","httpMs":15,"emisionMs":17,"ackMs":314}
+{"escenario":"3g","estado":201,"servicio":"Chatbot IA","cotizacionId":123,"notificacionId":126,"inicio":"2026-11-30T18:19:41.461Z","httpMs":16,"emisionMs":17,"ackMs":314}
+{"escenario":"3g","estado":201,"servicio":"Automatizaciones","cotizacionId":124,"notificacionId":127,"inicio":"2026-11-30T18:19:44.300Z","httpMs":13,"emisionMs":14,"ackMs":283}
+{"escenario":"3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":125,"notificacionId":128,"inicio":"2026-11-30T18:19:47.140Z","httpMs":13,"emisionMs":15,"ackMs":265}
+{"escenario":"3g","estado":201,"servicio":"Chatbot IA","cotizacionId":126,"notificacionId":129,"inicio":"2026-11-30T18:19:49.976Z","httpMs":12,"emisionMs":13,"ackMs":268}
+{"escenario":"3g","estado":201,"servicio":"Automatizaciones","cotizacionId":127,"notificacionId":130,"inicio":"2026-11-30T18:19:52.813Z","httpMs":12,"emisionMs":14,"ackMs":267}
+{"escenario":"3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":128,"notificacionId":131,"inicio":"2026-11-30T18:19:55.656Z","httpMs":13,"emisionMs":14,"ackMs":326}
+{"escenario":"edge","estado":201,"servicio":"Chatbot IA","cotizacionId":129,"notificacionId":132,"inicio":"2026-11-30T18:20:06.183Z","httpMs":6,"emisionMs":8,"ackMs":478}
+{"escenario":"edge","estado":201,"servicio":"Automatizaciones","cotizacionId":130,"notificacionId":133,"inicio":"2026-11-30T18:20:09.203Z","httpMs":23,"emisionMs":24,"ackMs":547}
+{"escenario":"edge","estado":201,"servicio":"CRM Inteligente","cotizacionId":131,"notificacionId":134,"inicio":"2026-11-30T18:20:12.304Z","httpMs":18,"emisionMs":19,"ackMs":482}
+{"escenario":"edge","estado":201,"servicio":"Chatbot IA","cotizacionId":132,"notificacionId":135,"inicio":"2026-11-30T18:20:15.320Z","httpMs":12,"emisionMs":13,"ackMs":485}
+{"escenario":"edge","estado":201,"servicio":"Automatizaciones","cotizacionId":133,"notificacionId":136,"inicio":"2026-11-30T18:20:18.345Z","httpMs":14,"emisionMs":15,"ackMs":484}
+{"escenario":"edge","estado":201,"servicio":"CRM Inteligente","cotizacionId":134,"notificacionId":137,"inicio":"2026-11-30T18:20:21.363Z","httpMs":17,"emisionMs":18,"ackMs":499}
+{"escenario":"edge","estado":201,"servicio":"Chatbot IA","cotizacionId":135,"notificacionId":138,"inicio":"2026-11-30T18:20:24.385Z","httpMs":8,"emisionMs":9,"ackMs":483}
+{"escenario":"edge","estado":201,"servicio":"Automatizaciones","cotizacionId":136,"notificacionId":139,"inicio":"2026-11-30T18:20:27.392Z","httpMs":10,"emisionMs":11,"ackMs":484}
+{"escenario":"edge","estado":201,"servicio":"CRM Inteligente","cotizacionId":137,"notificacionId":140,"inicio":"2026-11-30T18:20:30.405Z","httpMs":11,"emisionMs":11,"ackMs":483}
+{"escenario":"edge","estado":201,"servicio":"Chatbot IA","cotizacionId":138,"notificacionId":141,"inicio":"2026-11-30T18:20:33.430Z","httpMs":14,"emisionMs":15,"ackMs":468}
+{"escenario":"gprs","estado":201,"servicio":"Automatizaciones","cotizacionId":139,"notificacionId":142,"inicio":"2026-11-30T18:20:42.142Z","httpMs":13,"emisionMs":13,"ackMs":819}
+{"escenario":"gprs","estado":201,"servicio":"CRM Inteligente","cotizacionId":140,"notificacionId":143,"inicio":"2026-11-30T18:20:45.546Z","httpMs":20,"emisionMs":20,"ackMs":841}
+{"escenario":"gprs","estado":201,"servicio":"Chatbot IA","cotizacionId":141,"notificacionId":144,"inicio":"2026-11-30T18:20:48.943Z","httpMs":25,"emisionMs":25,"ackMs":870}
+{"escenario":"gprs","estado":201,"servicio":"Automatizaciones","cotizacionId":142,"notificacionId":145,"inicio":"2026-11-30T18:20:52.353Z","httpMs":17,"emisionMs":18,"ackMs":810}
+{"escenario":"gprs","estado":201,"servicio":"CRM Inteligente","cotizacionId":143,"notificacionId":146,"inicio":"2026-11-30T18:20:55.687Z","httpMs":21,"emisionMs":22,"ackMs":857}
+{"escenario":"gprs","estado":201,"servicio":"Chatbot IA","cotizacionId":144,"notificacionId":147,"inicio":"2026-11-30T18:20:59.083Z","httpMs":18,"emisionMs":18,"ackMs":874}
+{"escenario":"gprs","estado":201,"servicio":"Automatizaciones","cotizacionId":145,"notificacionId":148,"inicio":"2026-11-30T18:21:02.492Z","httpMs":15,"emisionMs":16,"ackMs":811}
+{"escenario":"gprs","estado":201,"servicio":"CRM Inteligente","cotizacionId":146,"notificacionId":149,"inicio":"2026-11-30T18:21:05.825Z","httpMs":20,"emisionMs":21,"ackMs":825}
+{"escenario":"gprs","estado":201,"servicio":"Chatbot IA","cotizacionId":147,"notificacionId":150,"inicio":"2026-11-30T18:21:09.230Z","httpMs":31,"emisionMs":32,"ackMs":825}
+{"escenario":"gprs","estado":201,"servicio":"Automatizaciones","cotizacionId":148,"notificacionId":151,"inicio":"2026-11-30T18:21:12.577Z","httpMs":16,"emisionMs":17,"ackMs":840}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":149,"notificacionId":152,"inicio":"2026-11-30T18:21:27.302Z","httpMs":21,"emisionMs":23,"ackMs":144}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":162,"notificacionId":165,"inicio":"2026-11-30T18:21:27.303Z","httpMs":387,"emisionMs":388,"ackMs":1325}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":154,"notificacionId":157,"inicio":"2026-11-30T18:21:27.303Z","httpMs":220,"emisionMs":221,"ackMs":650}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":156,"notificacionId":159,"inicio":"2026-11-30T18:21:27.303Z","httpMs":274,"emisionMs":275,"ackMs":798}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":153,"notificacionId":156,"inicio":"2026-11-30T18:21:27.304Z","httpMs":175,"emisionMs":176,"ackMs":577}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":163,"notificacionId":166,"inicio":"2026-11-30T18:21:27.304Z","httpMs":412,"emisionMs":413,"ackMs":1372}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":157,"notificacionId":160,"inicio":"2026-11-30T18:21:27.304Z","httpMs":281,"emisionMs":282,"ackMs":859}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":159,"notificacionId":162,"inicio":"2026-11-30T18:21:27.304Z","httpMs":333,"emisionMs":334,"ackMs":1076}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":152,"notificacionId":155,"inicio":"2026-11-30T18:21:27.304Z","httpMs":171,"emisionMs":172,"ackMs":501}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":164,"notificacionId":167,"inicio":"2026-11-30T18:21:27.305Z","httpMs":416,"emisionMs":418,"ackMs":1428}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":155,"notificacionId":158,"inicio":"2026-11-30T18:21:27.305Z","httpMs":225,"emisionMs":227,"ackMs":721}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":160,"notificacionId":163,"inicio":"2026-11-30T18:21:27.305Z","httpMs":334,"emisionMs":336,"ackMs":1136}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":165,"notificacionId":168,"inicio":"2026-11-30T18:21:27.305Z","httpMs":435,"emisionMs":436,"ackMs":1528}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":166,"notificacionId":169,"inicio":"2026-11-30T18:21:27.305Z","httpMs":463,"emisionMs":465,"ackMs":1591}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":151,"notificacionId":154,"inicio":"2026-11-30T18:21:27.305Z","httpMs":76,"emisionMs":77,"ackMs":362}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":161,"notificacionId":164,"inicio":"2026-11-30T18:21:27.305Z","httpMs":353,"emisionMs":358,"ackMs":1229}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":168,"notificacionId":171,"inicio":"2026-11-30T18:21:27.305Z","httpMs":492,"emisionMs":493,"ackMs":1700}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":158,"notificacionId":161,"inicio":"2026-11-30T18:21:27.305Z","httpMs":315,"emisionMs":316,"ackMs":998}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":150,"notificacionId":153,"inicio":"2026-11-30T18:21:27.306Z","httpMs":52,"emisionMs":54,"ackMs":264}
+{"escenario":"rafaga20_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":167,"notificacionId":170,"inicio":"2026-11-30T18:21:27.306Z","httpMs":466,"emisionMs":467,"ackMs":1652}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":212,"notificacionId":215,"inicio":"2026-11-30T18:24:08.467Z","httpMs":132,"emisionMs":103,"ackMs":973}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":213,"notificacionId":216,"inicio":"2026-11-30T18:24:08.469Z","httpMs":272,"emisionMs":277,"ackMs":1117}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":215,"notificacionId":219,"inicio":"2026-11-30T18:24:08.470Z","httpMs":282,"emisionMs":303,"ackMs":2209}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":217,"notificacionId":220,"inicio":"2026-11-30T18:24:08.470Z","httpMs":286,"emisionMs":304,"ackMs":1863}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":218,"notificacionId":221,"inicio":"2026-11-30T18:24:08.471Z","httpMs":287,"emisionMs":303,"ackMs":1770}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":221,"notificacionId":226,"inicio":"2026-11-30T18:24:08.471Z","httpMs":293,"emisionMs":306,"ackMs":1929}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":219,"notificacionId":222,"inicio":"2026-11-30T18:24:08.471Z","httpMs":289,"emisionMs":304,"ackMs":2110}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":222,"notificacionId":225,"inicio":"2026-11-30T18:24:08.472Z","httpMs":294,"emisionMs":305,"ackMs":2017}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":214,"notificacionId":218,"inicio":"2026-11-30T18:24:08.472Z","httpMs":278,"emisionMs":300,"ackMs":1567}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":223,"notificacionId":224,"inicio":"2026-11-30T18:24:08.472Z","httpMs":296,"emisionMs":306,"ackMs":1691}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":220,"notificacionId":223,"inicio":"2026-11-30T18:24:08.472Z","httpMs":290,"emisionMs":303,"ackMs":1453}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":216,"notificacionId":217,"inicio":"2026-11-30T18:24:08.472Z","httpMs":282,"emisionMs":301,"ackMs":1270}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":224,"notificacionId":229,"inicio":"2026-11-30T18:24:08.473Z","httpMs":308,"emisionMs":329,"ackMs":2562}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":225,"notificacionId":227,"inicio":"2026-11-30T18:24:08.473Z","httpMs":310,"emisionMs":329,"ackMs":2284}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":228,"notificacionId":230,"inicio":"2026-11-30T18:24:08.473Z","httpMs":316,"emisionMs":330,"ackMs":2470}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":226,"notificacionId":228,"inicio":"2026-11-30T18:24:08.473Z","httpMs":312,"emisionMs":330,"ackMs":2362}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":227,"notificacionId":231,"inicio":"2026-11-30T18:24:08.473Z","httpMs":315,"emisionMs":330,"ackMs":2844}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":229,"notificacionId":233,"inicio":"2026-11-30T18:24:08.473Z","httpMs":324,"emisionMs":334,"ackMs":2718}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":231,"notificacionId":234,"inicio":"2026-11-30T18:24:08.474Z","httpMs":325,"emisionMs":333,"ackMs":2795}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":230,"notificacionId":232,"inicio":"2026-11-30T18:24:08.474Z","httpMs":321,"emisionMs":332,"ackMs":2624}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":232,"notificacionId":236,"inicio":"2026-11-30T18:24:08.475Z","httpMs":334,"emisionMs":360,"ackMs":3086}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":235,"notificacionId":237,"inicio":"2026-11-30T18:24:08.476Z","httpMs":338,"emisionMs":360,"ackMs":3151}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":242,"notificacionId":252,"inicio":"2026-11-30T18:24:08.477Z","httpMs":377,"emisionMs":367,"ackMs":4371}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":233,"notificacionId":235,"inicio":"2026-11-30T18:24:08.477Z","httpMs":334,"emisionMs":358,"ackMs":2933}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":236,"notificacionId":238,"inicio":"2026-11-30T18:24:08.477Z","httpMs":340,"emisionMs":359,"ackMs":2965}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":234,"notificacionId":239,"inicio":"2026-11-30T18:24:08.478Z","httpMs":335,"emisionMs":358,"ackMs":3041}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":238,"notificacionId":244,"inicio":"2026-11-30T18:24:08.478Z","httpMs":349,"emisionMs":362,"ackMs":3525}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":239,"notificacionId":242,"inicio":"2026-11-30T18:24:08.478Z","httpMs":343,"emisionMs":359,"ackMs":3391}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":237,"notificacionId":240,"inicio":"2026-11-30T18:24:08.478Z","httpMs":341,"emisionMs":358,"ackMs":3227}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":240,"notificacionId":241,"inicio":"2026-11-30T18:24:08.478Z","httpMs":345,"emisionMs":359,"ackMs":3305}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":241,"notificacionId":243,"inicio":"2026-11-30T18:24:08.479Z","httpMs":346,"emisionMs":361,"ackMs":3461}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":243,"notificacionId":246,"inicio":"2026-11-30T18:24:08.479Z","httpMs":354,"emisionMs":362,"ackMs":3715}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":244,"notificacionId":245,"inicio":"2026-11-30T18:24:08.480Z","httpMs":350,"emisionMs":360,"ackMs":3604}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":248,"notificacionId":250,"inicio":"2026-11-30T18:24:08.481Z","httpMs":367,"emisionMs":363,"ackMs":4180}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":245,"notificacionId":247,"inicio":"2026-11-30T18:24:08.482Z","httpMs":353,"emisionMs":361,"ackMs":3811}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":247,"notificacionId":248,"inicio":"2026-11-30T18:24:08.483Z","httpMs":359,"emisionMs":360,"ackMs":3940}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"CRM Inteligente","cotizacionId":246,"notificacionId":249,"inicio":"2026-11-30T18:24:08.483Z","httpMs":356,"emisionMs":360,"ackMs":4044}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":249,"notificacionId":253,"inicio":"2026-11-30T18:24:08.484Z","httpMs":368,"emisionMs":360,"ackMs":4441}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":250,"notificacionId":251,"inicio":"2026-11-30T18:24:08.485Z","httpMs":365,"emisionMs":359,"ackMs":4285}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":251,"notificacionId":255,"inicio":"2026-11-30T18:24:08.486Z","httpMs":374,"emisionMs":361,"ackMs":4567}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":260,"notificacionId":264,"inicio":"2026-11-30T18:24:08.487Z","httpMs":388,"emisionMs":363,"ackMs":5235}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":253,"notificacionId":256,"inicio":"2026-11-30T18:24:08.488Z","httpMs":373,"emisionMs":359,"ackMs":4629}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":252,"notificacionId":254,"inicio":"2026-11-30T18:24:08.488Z","httpMs":368,"emisionMs":357,"ackMs":4500}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":261,"notificacionId":263,"inicio":"2026-11-30T18:24:08.489Z","httpMs":387,"emisionMs":361,"ackMs":5171}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":256,"notificacionId":257,"inicio":"2026-11-30T18:24:08.489Z","httpMs":374,"emisionMs":358,"ackMs":4698}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":257,"notificacionId":258,"inicio":"2026-11-30T18:24:08.490Z","httpMs":374,"emisionMs":358,"ackMs":4771}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Chatbot IA","cotizacionId":254,"notificacionId":260,"inicio":"2026-11-30T18:24:08.491Z","httpMs":377,"emisionMs":358,"ackMs":4950}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":258,"notificacionId":261,"inicio":"2026-11-30T18:24:08.492Z","httpMs":379,"emisionMs":357,"ackMs":5027}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":255,"notificacionId":259,"inicio":"2026-11-30T18:24:08.493Z","httpMs":373,"emisionMs":355,"ackMs":4856}
+{"escenario":"rafaga50_wifi","estado":201,"servicio":"Automatizaciones","cotizacionId":259,"notificacionId":262,"inicio":"2026-11-30T18:24:08.494Z","httpMs":378,"emisionMs":355,"ackMs":5103}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Automatizaciones","cotizacionId":262,"notificacionId":265,"inicio":"2026-11-30T18:24:24.128Z","httpMs":64,"emisionMs":45,"ackMs":412}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Automatizaciones","cotizacionId":265,"notificacionId":268,"inicio":"2026-11-30T18:24:24.129Z","httpMs":107,"emisionMs":109,"ackMs":677}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Automatizaciones","cotizacionId":263,"notificacionId":266,"inicio":"2026-11-30T18:24:24.130Z","httpMs":100,"emisionMs":107,"ackMs":502}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Automatizaciones","cotizacionId":264,"notificacionId":267,"inicio":"2026-11-30T18:24:24.130Z","httpMs":103,"emisionMs":107,"ackMs":597}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Automatizaciones","cotizacionId":266,"notificacionId":270,"inicio":"2026-11-30T18:24:24.130Z","httpMs":109,"emisionMs":121,"ackMs":859}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Automatizaciones","cotizacionId":267,"notificacionId":269,"inicio":"2026-11-30T18:24:24.131Z","httpMs":111,"emisionMs":121,"ackMs":796}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Automatizaciones","cotizacionId":268,"notificacionId":272,"inicio":"2026-11-30T18:24:24.132Z","httpMs":113,"emisionMs":120,"ackMs":981}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":269,"notificacionId":271,"inicio":"2026-11-30T18:24:24.133Z","httpMs":115,"emisionMs":119,"ackMs":1042}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":270,"notificacionId":273,"inicio":"2026-11-30T18:24:24.134Z","httpMs":116,"emisionMs":119,"ackMs":1102}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":271,"notificacionId":274,"inicio":"2026-11-30T18:24:24.135Z","httpMs":123,"emisionMs":125,"ackMs":1212}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":277,"notificacionId":279,"inicio":"2026-11-30T18:24:24.135Z","httpMs":139,"emisionMs":140,"ackMs":1538}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":272,"notificacionId":275,"inicio":"2026-11-30T18:24:24.136Z","httpMs":129,"emisionMs":132,"ackMs":1273}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":274,"notificacionId":276,"inicio":"2026-11-30T18:24:24.137Z","httpMs":130,"emisionMs":131,"ackMs":1350}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":275,"notificacionId":278,"inicio":"2026-11-30T18:24:24.137Z","httpMs":134,"emisionMs":132,"ackMs":1488}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":273,"notificacionId":277,"inicio":"2026-11-30T18:24:24.138Z","httpMs":131,"emisionMs":131,"ackMs":1396}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":278,"notificacionId":281,"inicio":"2026-11-30T18:24:24.138Z","httpMs":141,"emisionMs":138,"ackMs":1629}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"CRM Inteligente","cotizacionId":276,"notificacionId":280,"inicio":"2026-11-30T18:24:24.139Z","httpMs":137,"emisionMs":136,"ackMs":1597}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Chatbot IA","cotizacionId":280,"notificacionId":283,"inicio":"2026-11-30T18:24:24.140Z","httpMs":143,"emisionMs":136,"ackMs":1690}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Chatbot IA","cotizacionId":279,"notificacionId":282,"inicio":"2026-11-30T18:24:24.141Z","httpMs":139,"emisionMs":135,"ackMs":1719}
+{"escenario":"rafaga20_3g","estado":201,"servicio":"Chatbot IA","cotizacionId":281,"notificacionId":284,"inicio":"2026-11-30T18:24:24.142Z","httpMs":143,"emisionMs":138,"ackMs":1783}
+{"escenario":"sin_red_60s","estado":201,"servicio":"Chatbot IA","cotizacionId":282,"notificacionId":285,"inicio":"2026-11-30T18:24:44.989Z","httpMs":31,"emisionMs":32,"ackMs":61354}
+{"escenario":"wifi_final","estado":201,"servicio":"Chatbot IA","cotizacionId":286,"notificacionId":289,"inicio":"2026-11-30T18:34:14.311Z","httpMs":83,"emisionMs":85,"ackMs":543}
+{"escenario":"wifi_final","estado":201,"servicio":"Chatbot IA","cotizacionId":287,"notificacionId":290,"inicio":"2026-11-30T18:34:17.482Z","httpMs":325,"emisionMs":325,"ackMs":483}
+{"escenario":"wifi_final","estado":201,"servicio":"Chatbot IA","cotizacionId":288,"notificacionId":291,"inicio":"2026-11-30T18:34:20.540Z","httpMs":131,"emisionMs":132,"ackMs":243}
+{"escenario":"wifi_final","estado":201,"servicio":"Chatbot IA","cotizacionId":289,"notificacionId":292,"inicio":"2026-11-30T18:34:23.332Z","httpMs":335,"emisionMs":335,"ackMs":39127}
+{"escenario":"wifi_final","estado":201,"servicio":"Chatbot IA","cotizacionId":290,"notificacionId":293,"inicio":"2026-11-30T18:35:05.676Z","httpMs":321,"emisionMs":322,"ackMs":466}
+{"escenario":"wifi_final","estado":201,"servicio":"Chatbot IA","cotizacionId":291,"notificacionId":294,"inicio":"2026-11-30T18:35:08.699Z","httpMs":39,"emisionMs":39,"ackMs":170}
+{"escenario":"wifi_final","estado":201,"servicio":"Automatizaciones","cotizacionId":292,"notificacionId":295,"inicio":"2026-11-30T18:35:11.450Z","httpMs":467,"emisionMs":462,"ackMs":689}
+{"escenario":"wifi_final","estado":201,"servicio":"Automatizaciones","cotizacionId":293,"notificacionId":296,"inicio":"2026-11-30T18:35:14.677Z","httpMs":53,"emisionMs":52,"ackMs":158}
+{"escenario":"wifi_final","estado":201,"servicio":"Automatizaciones","cotizacionId":294,"notificacionId":297,"inicio":"2026-11-30T18:35:17.358Z","httpMs":72,"emisionMs":71,"ackMs":186}
+{"escenario":"wifi_final","estado":201,"servicio":"Automatizaciones","cotizacionId":295,"notificacionId":298,"inicio":"2026-11-30T18:35:20.091Z","httpMs":237,"emisionMs":236,"ackMs":340}
+{"escenario":"sin_red_60s_final","estado":201,"servicio":"Automatizaciones","cotizacionId":296,"notificacionId":299,"inicio":"2026-11-30T18:35:33.375Z","httpMs":42,"emisionMs":43,"ackMs":61957}
