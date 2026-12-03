@@ -1,0 +1,32 @@
+[
+  {
+    "industria": "Restaurantes",
+    "cliente": "TODO: nombre del cliente (solo con su permiso)",
+    "reto": "TODO: qué problema tenían",
+    "que_hicimos": "TODO: qué se implementó",
+    "herramientas": ["n8n", "WhatsApp Business API", "Google Sheets"],
+    "resultado": "",
+    "imagen": "",
+    "autorizado": false
+  },
+  {
+    "industria": "Consultorios y clínicas",
+    "cliente": "TODO",
+    "reto": "TODO",
+    "que_hicimos": "TODO",
+    "herramientas": ["n8n", "Google Calendar"],
+    "resultado": "",
+    "imagen": "",
+    "autorizado": false
+  },
+  {
+    "industria": "Inmobiliarias",
+    "cliente": "TODO",
+    "reto": "TODO",
+    "que_hicimos": "TODO",
+    "herramientas": ["n8n", "Meta", "PostgreSQL"],
+    "resultado": "",
+    "imagen": "",
+    "autorizado": false
+  }
+]

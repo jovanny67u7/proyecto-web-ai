@@ -1,0 +1,96 @@
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(4rem, 8vw, 6.5rem); }
+.hero-rejilla {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem); align-items: center;
+}
+.hero-ubicacion { color: var(--ink-2); margin-bottom: 1.5rem; }
+.hero h1 { max-width: 11.5ch; font-size: clamp(2.5rem, 5.4vw, 4.75rem); }
+.hero-sub { margin-top: 1.75rem; }
+.hero-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 2.25rem; }
+
+/* --- Demo: teléfono + hoja --- */
+.hero-demo { position: relative; height: 600px; max-width: 580px; width: 100%; justify-self: end; }
+
+.telefono {
+  position: absolute; left: 0; top: 0; width: 292px; height: 560px;
+  border: 1px solid var(--ink); border-radius: 36px; background: #EFEAE0;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 1px 0 var(--line), 0 24px 40px -28px rgba(22, 21, 15, 0.45);
+}
+.telefono-cabecera {
+  display: flex; align-items: center; gap: 0.6rem; padding: 2.1rem 1rem 0.8rem;
+  background: var(--brand); color: var(--brand-ink); font-size: 0.9rem; line-height: 1.2;
+}
+.telefono-cabecera strong { display: block; font-weight: 700; }
+.telefono-cabecera small { opacity: 0.85; font-size: 0.75rem; }
+.telefono-avatar {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--paper); color: var(--brand);
+  display: grid; place-items: center; font-family: var(--font-display); font-size: 1.05rem;
+}
+.telefono-chat {
+  flex: 1; padding: 0.9rem 0.75rem; display: flex; flex-direction: column; gap: 0.45rem;
+  overflow-y: auto; scrollbar-width: none;
+}
+.telefono-chat::-webkit-scrollbar { display: none; }
+.telefono-fecha {
+  align-self: center; font-size: 0.7rem; color: var(--ink-2); background: var(--paper-3);
+  padding: 0.15rem 0.6rem; border-radius: 6px; margin-bottom: 0.3rem;
+}
+.burbuja {
+  max-width: 82%; padding: 0.5rem 0.7rem; border-radius: 10px; font-size: 0.86rem; line-height: 1.4;
+  animation: burbuja-entra 0.25s ease-out both;
+}
+.burbuja-cliente { align-self: flex-end; background: var(--whatsapp); border-top-right-radius: 3px; }
+.burbuja-bot { align-self: flex-start; background: #fff; border-top-left-radius: 3px; }
+.burbuja-escribiendo { display: inline-flex; gap: 4px; padding: 0.7rem 0.8rem; }
+.burbuja-escribiendo i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2);
+  animation: puntos 1s infinite ease-in-out;
+}
+.burbuja-escribiendo i:nth-child(2) { animation-delay: 0.15s; }
+.burbuja-escribiendo i:nth-child(3) { animation-delay: 0.3s; }
+.telefono-barra { padding: 0.6rem 0.75rem 1.1rem; }
+.telefono-barra span {
+  display: block; background: #fff; border-radius: 999px; padding: 0.5rem 0.9rem;
+  font-size: 0.8rem; color: var(--ink-2);
+}
+
+@keyframes burbuja-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes puntos { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+
+.hoja {
+  position: absolute; right: 0; bottom: 0; width: 372px;
+  background: var(--paper-3); border: 1px solid var(--ink); border-radius: var(--radius-s);
+  box-shadow: 0 18px 36px -24px rgba(22, 21, 15, 0.5);
+  overflow: hidden;
+}
+.hoja-titulo { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); background: var(--paper-2); }
+.hoja table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.hoja th, .hoja td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.hoja th { color: var(--ink-2); font-weight: 400; }
+.hoja th + th, .hoja td + td { border-left: 1px solid var(--line); }
+.hoja tr:last-child td { border-bottom: 0; }
+.hoja-nueva td { transition: background-color 0.6s ease; }
+.hoja-nueva.visible td { background: rgba(255, 216, 74, 0.55); }
+
+.hero-nota { position: absolute; }
+.hero-nota-bot { left: 306px; top: 238px; }
+.hero-nota-hoja { right: 8px; bottom: 186px; }
+
+@media (max-width: 1020px) {
+  .hero-rejilla { grid-template-columns: 1fr; }
+  .hero h1 { max-width: 14ch; }
+  .hero-demo { justify-self: start; }
+}
+
+@media (max-width: 640px) {
+  .hero-demo { height: auto; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .telefono, .hoja, .hero-nota { position: static; }
+  .telefono { width: min(280px, 100%); height: 500px; }
+  .hoja { width: 100%; }
+  .hero-nota-bot { order: 1; align-self: center; }
+  .hoja { order: 3; }
+  .hero-nota-hoja { order: 2; align-self: center; }
+  .hoja table { font-size: 0.7rem; }
+  .hoja th, .hoja td { padding: 0.4rem 0.45rem; }
+}

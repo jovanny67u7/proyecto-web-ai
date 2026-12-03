@@ -80,6 +80,14 @@ img { max-width: 100%; display: block; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--highlight); color: var(--ink); }
 
+/* --- ARMAZÓN --- */
+.principal { padding-top: 72px; min-height: 70vh; }
+.saltar-contenido {
+  position: absolute; left: 1rem; top: -4rem; z-index: 2000;
+  background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; border-radius: var(--radius-s);
+}
+.saltar-contenido:focus { top: 1rem; }
+
 /* --- CONTENEDOR Y SECCIONES --- */
 .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
 .seccion { padding: var(--section) 0; }
