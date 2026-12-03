@@ -23,17 +23,49 @@ export const urlWhatsappDemo = () =>
   `https://wa.me/${CONTACTO.whatsappDemoBot}?text=${encodeURIComponent(CONTACTO.mensajeDemoBot)}`;
 export const urlMapa = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACTO.direccion)}`;
 
+// Categorías del catálogo. "nombreCategoria" debe coincidir con el nombre en la base de datos.
+export const CATEGORIAS = [
+  {
+    slug: 'chatbots',
+    nombre: 'Chatbots IA',
+    nombreCategoria: 'Chatbots IA',
+    descripcion: 'Bots de WhatsApp, Instagram y Messenger que contestan, agendan y te pasan los casos importantes.',
+  },
+  {
+    slug: 'crm',
+    nombre: 'CRM Inteligente',
+    nombreCategoria: 'CRM Inteligente',
+    descripcion: 'Todos tus prospectos en una lista, con su estado y de dónde llegaron.',
+  },
+  {
+    slug: 'automatizaciones',
+    nombre: 'Automatizaciones',
+    nombreCategoria: 'Automatizaciones',
+    descripcion: 'Reportes, avisos y capturas que hoy haces a mano, funcionando solos.',
+  },
+];
+export const urlCategoria = (slug) => `/productos?categoria=${slug}`;
+
 export const NAV = {
+  servicios: 'Servicios',
+  serviciosExtra: [
+    { texto: 'Ver cómo funciona', href: '/#como-funciona' },
+    { texto: 'Ver por industria', href: '/#industrias' },
+  ],
   enlaces: [
-    { texto: 'Cómo funciona', href: '/#como-funciona' },
-    { texto: 'Industrias', href: '/#industrias' },
-    { texto: 'Casos', href: '/#casos' },
-    { texto: 'Preguntas', href: '/#preguntas' },
+    { texto: 'Catálogo', href: '/productos' },
+    { texto: 'Clientes', href: '/clientes' },
+    { texto: 'Opiniones', href: '/opiniones' },
     { texto: 'Nosotros', href: '/nosotros' },
   ],
   cta: 'Platícanos tu caso',
-  cuenta: 'Mi cuenta',
+  iniciarSesion: 'Iniciar sesión',
+  crearCuenta: 'Crear cuenta',
+  miCuenta: 'Mi cuenta',
+  panel: 'Panel de administración',
+  cerrarSesion: 'Cerrar sesión',
 };
+
 
 export const HERO = {
   ubicacion: 'Querétaro, México',
@@ -132,19 +164,19 @@ export const SERVICIOS = {
       id: 'bots',
       titulo: 'Bots de WhatsApp, Instagram y Messenger',
       texto: 'Contestan lo que siempre te preguntan, agendan y te pasan la conversación cuando hace falta una persona.',
-      enlace: { texto: 'Ver ejemplos por industria', href: '/#industrias' },
+      enlace: { texto: 'Ver chatbots en el catálogo', href: '/productos?categoria=chatbots' },
     },
     {
       id: 'crm',
       titulo: 'CRM y seguimiento',
       texto: 'Cada prospecto en una sola lista, con su estado y de dónde llegó.',
-      enlace: { texto: 'Ver el flujo de una inmobiliaria', href: '/#industrias' },
+      enlace: { texto: 'Ver CRM en el catálogo', href: '/productos?categoria=crm' },
     },
     {
       id: 'automatizaciones',
       titulo: 'Automatizaciones y tableros',
       texto: 'Los reportes que hoy armas a mano, listos cada lunes.',
-      enlace: { texto: 'Platícanos qué reporte armas a mano', href: '/#contacto' },
+      enlace: { texto: 'Ver automatizaciones en el catálogo', href: '/productos?categoria=automatizaciones' },
     },
   ],
   catalogo: { texto: '¿Ya sabes qué necesitas? Arma tu cotización en el catálogo', href: '/productos' },
@@ -217,8 +249,31 @@ export const CIERRE = {
 
 export const FOOTER = {
   frase: 'Hecho en Querétaro por Más Simple.',
+  sitio: [
+    { texto: 'Catálogo', href: '/productos' },
+    { texto: 'Clientes', href: '/clientes' },
+    { texto: 'Opiniones', href: '/opiniones' },
+    { texto: 'Nosotros', href: '/nosotros' },
+    { texto: 'Preguntas frecuentes', href: '/#preguntas' },
+  ],
   legal: [
     { texto: 'Términos de servicio', href: '/terminos' },
     { texto: 'Aviso de privacidad', href: '/privacidad' },
   ],
+};
+
+// Bloque de cierre de las páginas internas.
+export const CTA_PAGINA = {
+  titulo: '¿Qué te quita más tiempo hoy?',
+  texto: 'Platícanos tu caso o arma tu cotización en el catálogo.',
+  catalogo: 'Ver catálogo',
+};
+
+// Tarjetas de "También te puede interesar".
+export const PAGINAS = {
+  productos: { titulo: 'Catálogo', texto: 'Elige un producto, marca los módulos y pide tu cotización.', href: '/productos' },
+  clientes: { titulo: 'Clientes', texto: 'Negocios con los que hemos trabajado.', href: '/clientes' },
+  opiniones: { titulo: 'Opiniones', texto: 'Lo que dicen los negocios que ya lo usan.', href: '/opiniones' },
+  nosotros: { titulo: 'Nosotros', texto: 'Quiénes somos y cómo trabajamos.', href: '/nosotros' },
+  comoFunciona: { titulo: 'Cómo funciona', texto: 'Un ejemplo completo, del mensaje a tu hoja de cálculo.', href: '/#como-funciona' },
 };

@@ -4,6 +4,7 @@ import { NAV, urlWhatsappVentas } from '../content/home';
 import '../components/home/secciones.css';
 import './paginas.css';
 import useMeta from '../utils/useMeta';
+import PaginaInterna from '../components/sitio/PaginaInterna';
 
 const VALORES = [
   ['Te explicamos todo en español claro', 'Sin palabras raras: qué hace, qué no hace y cuánto cuesta.'],
@@ -14,11 +15,14 @@ const VALORES = [
 export default function Nosotros() {
   useMeta('Nosotros', 'asídesimple es la parte de software de Más Simple, en Querétaro: bots, CRMs y automatizaciones para negocios.');
   return (
-    <>
-      <section className="seccion pagina-intro">
+    <PaginaInterna
+      migas="Nosotros"
+      etiqueta="Querétaro, México"
+      titulo="Somos la parte de software de Más Simple"
+      relacionadas={['clientes', 'comoFunciona']}
+    >
+      <section className="seccion">
         <div className="container">
-          <p className="mono texto-2">Querétaro, México</p>
-          <h1>Somos la parte de software de Más Simple</h1>
           <div className="pagina-columnas">
             <p className="lead">
               asídesimple nació dentro de Más Simple, una agencia de Querétaro. Hacemos bots, CRMs y automatizaciones para negocios que se están quedando sin manos para contestar mensajes y capturar datos.
@@ -47,6 +51,6 @@ export default function Nosotros() {
       </section>
 
       <Preguntas id="preguntas-nosotros" />
-    </>
+    </PaginaInterna>
   );
 }

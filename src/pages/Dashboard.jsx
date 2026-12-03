@@ -60,7 +60,7 @@ export default function Dashboard() {
       </motion.div>
 
       {tieneAccesoAlPanel ? (
-        <motion.div variants={itemVariants}>
+        <motion.div id="panel" variants={itemVariants}>
           <AdminPanel rol={esAdmin ? 'ADMIN' : 'EDITOR'} />
         </motion.div>
       ) : (

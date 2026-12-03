@@ -1,0 +1,35 @@
+.migas ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.9rem; color: var(--ink-2); }
+.migas li + li::before { content: '›'; margin-right: 0.4rem; color: var(--ink-2); }
+.migas a { color: var(--ink-2); text-decoration: none; }
+.migas a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+.migas [aria-current] { color: var(--ink); }
+
+.pagina-encabezado { padding: 2.5rem 0 3rem; border-bottom: 1px solid var(--line); }
+.pagina-etiqueta { margin-top: 2.25rem; color: var(--acento); }
+.pagina-encabezado h1 { max-width: 20ch; margin: 0.6rem 0 1rem; }
+.pagina-subtitulo { max-width: 60ch; color: var(--ink-2); }
+
+.banda-cta { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+.banda-cta-fila { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.banda-cta h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.4rem; }
+.banda-cta-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.relacionadas-titulo { font-size: 1.35rem; margin-bottom: 1.25rem; }
+.relacionadas-lista { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.relacionada {
+  position: relative; display: flex; flex-direction: column; gap: 0.35rem; height: 100%;
+  padding: 1.5rem 3.5rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--ink); text-decoration: none; transition: border-color 0.15s;
+}
+.relacionada:hover, .relacionada:focus-visible { border-color: var(--ink); }
+.relacionada-titulo { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+.relacionada-ir { position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; transition: transform 0.15s; }
+.relacionada:hover .relacionada-ir { transform: translate(4px, -50%); }
+
+@media (max-width: 700px) {
+  .relacionadas-lista { grid-template-columns: 1fr; }
+  .banda-cta-botones, .banda-cta-botones > * { width: 100%; }
+}
+
+.pagina-encabezado + .seccion { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.relacionadas.seccion { padding: clamp(3rem, 6vw, 4.5rem) 0; }

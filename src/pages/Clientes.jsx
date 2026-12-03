@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { API_URL } from '../utils/authApi';
 import { NAV, urlWhatsappVentas } from '../content/home';
 import './paginas.css';
+import PaginaInterna from '../components/sitio/PaginaInterna';
 import useMeta from '../utils/useMeta';
 
 function ClienteItem({ cliente }) {
@@ -36,36 +37,43 @@ export default function Clientes() {
   useEffect(() => { cargar(); }, [cargar]);
 
   return (
-    <section className="seccion pagina-intro">
-      <div className="container">
-        <h1>Negocios con los que hemos trabajado</h1>
+    <PaginaInterna
+      migas="Clientes"
+      etiqueta="Clientes"
+      titulo="Negocios con los que hemos trabajado"
+      subtitulo="Restaurantes, consultorios, inmobiliarias y eventos en México que ya usan algo que hicimos."
+      relacionadas={['opiniones', 'productos']}
+    >
+      <section className="seccion">
+        <div className="container">
 
-        {estado === 'cargando' && (
-          <div className="clientes-rejilla" aria-busy="true" aria-label="Cargando clientes">
-            {Array.from({ length: 8 }, (_, i) => <div key={i} className="cliente cliente-esqueleto" />)}
-          </div>
-        )}
+          {estado === 'cargando' && (
+            <div className="clientes-rejilla" aria-busy="true" aria-label="Cargando clientes">
+              {Array.from({ length: 8 }, (_, i) => <div key={i} className="cliente cliente-esqueleto" />)}
+            </div>
+          )}
 
-        {estado === 'error' && (
-          <div className="pagina-aviso" role="alert">
-            <p>No se pudo cargar la lista de clientes. El servidor puede tardar unos segundos en despertar.</p>
-            <button type="button" className="btn-secondary" onClick={cargar}>Intentar de nuevo</button>
-          </div>
-        )}
+          {estado === 'error' && (
+            <div className="pagina-aviso" role="alert">
+              <p>No se pudo cargar la lista de clientes. El servidor puede tardar unos segundos en despertar.</p>
+              <button type="button" className="btn-secondary" onClick={cargar}>Intentar de nuevo</button>
+            </div>
+          )}
 
-        {estado === 'listo' && clientes.length === 0 && (
-          <div className="pagina-aviso">
-            <p>Todavía no publicamos logos de clientes. Pregúntanos por un caso parecido al tuyo.</p>
-            <a className="btn-primary" href={urlWhatsappVentas()} target="_blank" rel="noopener noreferrer">{NAV.cta}</a>
-          </div>
-        )}
+          {estado === 'listo' && clientes.length === 0 && (
+            <div className="pagina-aviso">
+              <p>Todavía no publicamos logos de clientes. Pregúntanos por un caso parecido al tuyo.</p>
+              <a className="btn-primary" href={urlWhatsappVentas()} target="_blank" rel="noopener noreferrer">{NAV.cta}</a>
+            </div>
+          )}
 
-        {estado === 'listo' && clientes.length > 0 && (
-          <div className="clientes-rejilla">
-            {clientes.map((c) => <ClienteItem key={c.id} cliente={c} />)}
-          </div>
-        )}
-      </div>
-    </section>
+          {estado === 'listo' && clientes.length > 0 && (
+            <div className="clientes-rejilla">
+              {clientes.map((c) => <ClienteItem key={c.id} cliente={c} />)}
+            </div>
+          )}
+        </div>
+      </section>
+    </PaginaInterna>
   );
 }

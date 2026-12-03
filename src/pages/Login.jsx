@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { API_URL, guardarSesion } from '../utils/authApi';
+import { API_URL, guardarSesion, rutaDeRegreso } from '../utils/authApi';
 import { contenedorVariants, itemVariants } from '../utils/motionVariants';
 import useMeta from '../utils/useMeta';
 
 export default function Login() {
   useMeta('Mi cuenta', 'Inicia sesión o crea tu cuenta para pedir cotizaciones.');
-  const [modo, setModo] = useState('login'); // 'login' | 'registro'
+  const [params] = useSearchParams();
+  const [modo, setModo] = useState(params.get('modo') === 'registro' ? 'registro' : 'login');
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -42,7 +43,7 @@ export default function Login() {
       }
 
       guardarSesion(datos.token, datos.usuario);
-      navigate('/dashboard');
+      navigate(rutaDeRegreso(params.get('volver')));
     } catch {
       setError('No se pudo conectar con el servidor. ¿Está corriendo en el puerto 3001?');
     } finally {
