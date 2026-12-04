@@ -227,9 +227,9 @@ nota("¿Por qué WebSocket y no polling ni FCM?",
 
 h1("Recorrido completo de una cotización")
 tabla(["#", "Quién", "Qué pasa"], [
-    ["0", "Reloj → Servidor", "Al arrancar, el reloj abre `wss://proyecto-web-ai.onrender.com/ws/reloj` con el header `Authorization: Bearer <token>`. El servidor calcula el SHA-256 del token y lo busca en la tabla `dispositivos`. Si no existe o está revocado: **401**. Si ese reloj ya tiene una conexión viva: **409**. Si todo está bien: el WebSocket se abre."],
+    ["0", "Reloj → Servidor", "Al arrancar, el reloj abre `wss://proyecto-web-ai.onrender.com/ws/reloj` con el header `Authorization: Bearer <token>`. El servidor calcula el SHA-256 del token y lo busca en la tabla `dispositivos`. Si no existe o está revocado: **401**. Si ese reloj ya tenía una conexión, la vieja se cierra y entra la nueva. Si todo está bien: el WebSocket se abre."],
     ["1", "Servidor → Reloj", "Recién conectado, el servidor le manda las notificaciones que siguen sin ack (pendientes)."],
-    ["2", "Página → Servidor", "El cliente inicia sesión y en el catálogo pulsa *Solicitar cotización*, marca módulos y, si quiere, escribe su teléfono. La página hace `POST /api/cotizaciones` con el JWT."],
+    ["2", "Página → Servidor", "El cliente inicia sesión y en el catálogo pulsa *Solicitar cotización*, marca módulos y escribe su WhatsApp (obligatorio). La página hace `POST /api/cotizaciones` con el JWT."],
     ["3", "Servidor", "Valida todo (producto existe, módulos del catálogo de ese producto, teléfono de 10 a 15 dígitos). Si algo falla: **400** con la lista de errores. Si es la misma solicitud de hace menos de 2 minutos: no la repite. Si todo está bien, la guarda."],
     ["4", "Servidor → Página", "Responde **201** al navegador, que abre WhatsApp de ventas con el resumen."],
     ["5", "Servidor", "Ya fuera de la petición (`setImmediate` + `EventEmitter`) crea la fila en `notificaciones`."],
@@ -250,7 +250,7 @@ codigo("""{
     "notificacionId": 57,               // notificaciones.id: clave del ack y de la deduplicación
     "nombre": "Ana Ruiz",               // del usuario que inició sesión
     "servicio": "CRM Inteligente",      // productos.nombre
-    "telefono": "+524425550101",        // opcional; sin él, Llamar y WhatsApp quedan deshabilitados
+    "telefono": "+524425550101",        // WhatsApp del cliente (obligatorio): lo usan Llamar y WhatsApp
     "hora": "2026-11-30T18:41:53.450Z"  // UTC; el reloj la muestra en su hora local
   }
 }""", "Servidor → reloj: lead nuevo")
@@ -275,13 +275,13 @@ server.on('upgrade', async (req, socket, head) => {
   if (enProceso.has(dispositivo.id)) return rechazar(socket, 409, 'Conflict');
   enProceso.add(dispositivo.id);                                         // reserva: evita dos conexiones a la vez
   const anterior = conexiones.get(dispositivo.id);
-  if (anterior && await sigueVivo(anterior)) return rechazar(socket, 409, 'Conflict');
+  if (anterior) { conexiones.delete(dispositivo.id); anterior.terminate(); }   // la conexión nueva gana
   wss.handleUpgrade(req, socket, head, (ws) => { ws.dispositivo = dispositivo; wss.emit('connection', ws, req); });
 });""", "server/realtime/reloj.js (resumido)")
 lista([
     "El token del reloj nunca se guarda tal cual: solo su SHA-256. Si alguien roba la base, no obtiene tokens que sirvan.",
     "Cada reloj tiene su propio token y se puede **revocar** desde `PATCH /api/dispositivos/:id/revocar` (solo ADMIN). Al revocarlo, su conexión se corta en ese momento.",
-    "Un mismo token no puede tener dos conexiones vivas: si alguien copia el token mientras el reloj está conectado, recibe 409.",
+    "Una sola conexión por reloj: si el mismo token se conecta otra vez, se cierra la conexión anterior. Así un reloj que cambió de Wi-Fi a Bluetooth nunca se queda fuera por una conexión vieja colgada.",
     "La variable `DEVICE_TOKEN` de Render se registra sola al arrancar como “Reloj principal”.",
 ])
 h2("Emitir sin bloquear la respuesta")
@@ -355,7 +355,7 @@ p("El sitio se rediseñó a partir del logo de la marca (Poppins, blanco y negro
   "Las piezas que tocan al reloj son estas:")
 tabla(["Parte de la página", "Qué hace", "Relación con el reloj"], [
     ["Login y registro", "`POST /api/auth/login` devuelve un JWT de 2 h; contraseñas con bcrypt.", "El nombre del usuario que llega al reloj sale del JWT."],
-    ["Catálogo + QuoteModal", "Elegir módulos y teléfono opcional; `POST /api/cotizaciones`.", "Dispara el aviso al reloj. El teléfono activa Llamar y WhatsApp."],
+    ["Catálogo + QuoteModal", "Elegir módulos y WhatsApp obligatorio; `POST /api/cotizaciones`.", "Dispara el aviso al reloj. El WhatsApp del cliente activa Llamar y WhatsApp en el reloj."],
     ["Panel de administración", "CRUD de productos, clientes y cotizaciones (ADMIN / EDITOR).", "Desde aquí se ven las cotizaciones que llegaron al reloj."],
     ["`/api/dispositivos` (ADMIN)", "Dar de alta relojes con su propio token, listarlos y revocarlos.", "Controla qué relojes pueden conectarse."],
     ["`/api/salud`", "Estado de la base y número de relojes conectados.", "Sirve para comprobar en vivo que el reloj está en línea."],
@@ -371,7 +371,7 @@ story.append(Spacer(1, 8))
 
 h1("Seguridad y protección de la información")
 tabla(["Riesgo", "Cómo se cubre"], [
-    ["Alguien se conecta como si fuera el reloj", "Token por dispositivo, guardado como SHA-256; 401 antes de abrir el canal; 409 si el token ya está en uso; revocación inmediata."],
+    ["Alguien se conecta como si fuera el reloj", "Token por dispositivo, guardado como SHA-256; 401 antes de abrir el canal; una sola conexión por reloj; revocación inmediata."],
     ["Escuchar el tráfico", "En producción todo va por `wss://` y `https://` (TLS). El tráfico sin cifrar solo se permite en la variante `local` del emulador."],
     ["Robo del reloj o miradas ajenas", "Historial cifrado con AES-GCM (llave en el Android Keystore, no se puede extraer); máximo 7 días; botón Borrar historial; notificación privada en la pantalla bloqueada; los datos piden desbloquear el reloj."],
     ["Datos personales en registros", "Los logs del reloj no imprimen nombres ni teléfonos, solo ids."],
@@ -382,7 +382,7 @@ tabla(["Riesgo", "Cómo se cubre"], [
 ], [2.1, 5.2])
 
 h1("Pruebas y resultados", minimo=3)
-h2("Pruebas automáticas del servidor (14 de 14)")
+h2("Pruebas automáticas del servidor (15 de 15)")
 p("Levantan el servidor real contra una base PostgreSQL de pruebas y usan un cliente WebSocket que se comporta como el reloj. "
   "También corren en GitHub Actions (`.github/workflows/watch-app.yml`), que además compila los APK.")
 tabla(["Prueba", "Resultado"], [
@@ -390,11 +390,12 @@ tabla(["Prueba", "Resultado"], [
     ["El canal rechaza conexiones sin token o con token inválido (401)", "Pasa"],
     ["Cotización válida: 201, aviso emitido y el ack guarda `entregadaEn`", "Pasa"],
     ["Cotización inválida: 400 con lista de errores y no se emite nada", "Pasa"],
+    ["Cotización sin WhatsApp: 400 y no se guarda", "Pasa"],
     ["Cotización duplicada: no se emite un segundo aviso", "Pasa"],
     ["Pendientes: lo emitido sin reloj llega al reconectar, una sola vez", "Pasa"],
     ["Endpoint de prueba: 401 sin token, 403 sin ADMIN, 202 con ADMIN", "Pasa"],
-    ["Segundo dispositivo con el mismo token: rechazado (409)", "Pasa"],
-    ["Dos conexiones simultáneas con el mismo token: solo una entra", "Pasa"],
+    ["Una conexión nueva con el mismo token reemplaza a la anterior", "Pasa"],
+    ["Dos conexiones simultáneas con el mismo token: solo una queda abierta", "Pasa"],
     ["Ack de una notificación que no se envió a esa conexión: se ignora", "Pasa"],
     ["Dispositivos: alta con token propio, conexión y revocación", "Pasa"],
     ["Cerrar sesión invalida el token", "Pasa"],
@@ -489,6 +490,8 @@ tabla(["Decisión", "Alternativa descartada", "Por qué"], [
     ["Reconectar al cambiar de red (Tercer Parcial)", "Esperar a que el socket muera solo", "Android apaga la red anterior unos 30 s después sin avisar; la latencia en ese caso bajó a una mediana de 159 ms."],
     ["Registrar contacto del vendedor (Tercer Parcial)", "Solo saber que llegó", "Medir cuánto tarda el negocio en responder a cada lead."],
     ["`prisma db push` en el build", "`prisma migrate`", "Las migraciones antiguas eran de SQLite; los cambios han sido aditivos y no borran datos."],
+    ["La conexión nueva reemplaza a la anterior", "Rechazar con 409 a la nueva", "En el Galaxy Watch real, una conexión vieja quedó colgada al cambiar de red y el reloj se quedaba fuera; ahora siempre entra el que se reconecta."],
+    ["WhatsApp obligatorio al cotizar", "Teléfono opcional", "Sin número, Llamar y WhatsApp del reloj no servían; ahora todo lead se puede contactar."],
     ["Sitio de varias páginas", "Una sola página larga", "Catálogo, clientes y opiniones necesitan su propia URL, navegación y SEO."],
     ["APK fuera de GitHub", "Publicarlo como release", "Lleva el token del reloj y el repositorio es público."],
 ], [2.3, 1.9, 3.1])
@@ -553,7 +556,7 @@ criterio("C4", "Características PWA o capacidades web", "Parcial", [
 ], "`src/App.jsx` (`React.lazy`), `index.html` (precarga), `src/utils/authApi.js`.")
 criterio("D1", "Comunicación con dispositivo", "Sí", [
     "Canal bidireccional WebSocket cifrado (`wss://`) entre el servidor y el reloj, con protocolo JSON propio (lead, ack, contacto, contacto_ok, ping).",
-    "Autenticación por dispositivo en el momento del upgrade; una conexión por reloj.",
+    "Autenticación por dispositivo en el momento del upgrade; una conexión por reloj (la nueva reemplaza a la vieja).",
     "El reloj además se comunica con el teléfono emparejado para abrir WhatsApp (`RemoteActivityHelper`).",
 ], "Secciones 4, 5 y 6; `server/realtime/reloj.js`; `ClienteReloj.kt`.")
 criterio("D2", "Sensores o capacidades físicas", "Parcial", [
@@ -579,7 +582,7 @@ criterio("E1", "Seguridad y protección de información", "Sí", [
     "Pendientes honestos: rate limit, CORS abierto y contraseña inicial del admin en el código.",
 ], "Sección 10; auditoría de las Prácticas 11 y 12 en el documento del curso.")
 criterio("E2", "Pruebas funcionales y de integración", "Sí", [
-    "14 pruebas automáticas de integración que levantan el servidor real con base de datos y un cliente WebSocket que actúa como reloj; corren también en GitHub Actions.",
+    "15 pruebas automáticas de integración que levantan el servidor real con base de datos y un cliente WebSocket que actúa como reloj; corren también en GitHub Actions.",
     "21 pruebas funcionales del sitio en Chrome.",
     "Pruebas manuales en el emulador y una de punta a punta en producción.",
 ], "Sección 11; `server/test/reloj.test.js`; `.github/workflows/watch-app.yml`.")
@@ -609,7 +612,7 @@ for pregunta, respuesta in [
     ("¿Cómo sabe el servidor qué reenviar?", "Las notificaciones con `entregadaEn` vacío; hay un índice en esa columna."),
     ("Si llega dos veces el mismo aviso, ¿vibra dos veces?", "No. El reloj guarda los ids ya vistos; al repetido no lo muestra, pero sí manda el ack."),
     ("¿Por qué el servidor guarda el hash del token y no el token?", "Si alguien lee la base, el hash no le sirve para conectarse."),
-    ("¿Qué pasa si alguien copia el token mientras el reloj está conectado?", "Recibe 409: solo se permite una conexión viva por reloj. Y el admin puede revocar ese reloj."),
+    ("¿Qué pasa si el reloj se reconecta y su conexión vieja sigue colgada?", "La conexión nueva gana: el servidor cierra la vieja. Si alguien robara el token, el admin revoca ese reloj y su conexión se corta."),
     ("¿Para qué sirve el ping cada 25 s?", "Mantener la conexión frente a proxies que cortan la inactividad y detectar relojes caídos sin evento `close`."),
     ("¿Por qué un servicio en primer plano y no solo la pantalla de la app?", "La pantalla muere al apagarla o salir de la app; el servicio sigue recibiendo."),
     ("¿Qué hace `1_000L shl min(intentos, 6)`?", "Calcula 1 s × 2 elevado a los intentos, con tope: backoff exponencial."),
