@@ -233,15 +233,18 @@ test('POST /api/dev/notificacion-prueba: 401 sin token, 403 sin rol ADMIN, 202 c
   }
 });
 
-test('un segundo dispositivo con el mismo token se rechaza mientras el primero sigue conectado', async () => {
-  const reloj = await conectarReloj();
+test('una conexión nueva con el mismo token reemplaza a la anterior', async () => {
+  const vieja = await conectarReloj();
+  const cerrada = new Promise((resolve) => vieja.once('close', resolve));
+  const nueva = await conectarReloj();
   try {
-    await assert.rejects(conectarReloj(), /409/);
+    await cerrada;
+    assert.equal(nueva.readyState, WebSocket.OPEN);
+    const salud = await (await fetch(`${BASE}/api/salud`)).json();
+    assert.equal(salud.relojesConectados, 1);
   } finally {
-    await cerrar(reloj);
+    await cerrar(nueva);
   }
-  const otra = await conectarReloj();
-  await cerrar(otra);
 });
 
 test('el ack de una notificación que no se envió a esa conexión se ignora', async () => {
@@ -327,12 +330,13 @@ test('contacto: se guarda la hora y el canal solo desde el reloj que confirmó e
   }
 });
 
-test('dos conexiones simultáneas con el mismo token: solo una entra', async () => {
+test('dos conexiones simultáneas con el mismo token: solo una queda abierta', async () => {
   const intentos = await Promise.allSettled([conectarReloj(), conectarReloj()]);
-  const abiertas = intentos.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+  const conectadas = intentos.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+  await new Promise((r) => setTimeout(r, 500));
+  const abiertas = conectadas.filter((ws) => ws.readyState === WebSocket.OPEN);
   try {
     assert.equal(abiertas.length, 1);
-    assert.match(String(intentos.find((r) => r.status === 'rejected').reason), /409/);
   } finally {
     await Promise.all(abiertas.map(cerrar));
   }

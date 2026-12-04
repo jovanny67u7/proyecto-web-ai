@@ -39,17 +39,6 @@ async function registrarDispositivoInicial() {
   });
 }
 
-// Responde si el socket anterior del mismo reloj sigue vivo (contesta el ping en 3 s).
-function sigueVivo(ws) {
-  if (ws.readyState !== WebSocket.OPEN) return Promise.resolve(false);
-  return new Promise((resolve) => {
-    const alPong = () => { clearTimeout(limite); resolve(true); };
-    const limite = setTimeout(() => { ws.off('pong', alPong); resolve(false); }, 3000);
-    ws.once('pong', alPong);
-    ws.ping();
-  });
-}
-
 function rechazar(socket, codigo, texto) {
   socket.write(`HTTP/1.1 ${codigo} ${texto}\r\nConnection: close\r\n\r\n`);
   socket.destroy();
@@ -134,17 +123,18 @@ function adjuntarCanalReloj(server) {
     }
     if (!dispositivo) return rechazar(socket, 401, 'Unauthorized');
 
-    // Se reserva el dispositivo de inmediato: dos intentos simultáneos con el
-    // mismo token no pueden pasar los dos mientras se revisa la conexión anterior.
+    // Una conexión por reloj: la nueva reemplaza a la anterior. Al cambiar de
+    // red (Wi-Fi <-> Bluetooth) la conexión vieja puede quedar colgada y, si se
+    // rechazara la nueva, el reloj se quedaría fuera.
     if (enProceso.has(dispositivo.id)) return rechazar(socket, 409, 'Conflict');
     enProceso.add(dispositivo.id);
     try {
       const anterior = conexiones.get(dispositivo.id);
-      if (anterior && await sigueVivo(anterior)) {
-        console.warn(`[reloj] segunda conexión rechazada para el dispositivo ${dispositivo.id}`);
-        return rechazar(socket, 409, 'Conflict');
+      if (anterior) {
+        console.warn(`[reloj] conexión anterior del dispositivo ${dispositivo.id} reemplazada`);
+        conexiones.delete(dispositivo.id);
+        anterior.terminate();
       }
-      if (anterior) anterior.terminate();
 
       wss.handleUpgrade(req, socket, head, (ws) => {
         ws.dispositivo = dispositivo;
